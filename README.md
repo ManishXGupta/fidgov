@@ -41,6 +41,7 @@ pip install -r requirements.txt
 python -m pytest -q            # 4 tests
 python simulate.py bench       # detector benchmark, 200,000 requests, enforcement off
 python simulate.py run         # governed run, 50,000 requests, breaker on, resolution at 25,000
+python experiments.py          # overhead, throughput, breaker and threshold sensitivity
 python render.py               # dashboards and charts into docs/
 ```
 

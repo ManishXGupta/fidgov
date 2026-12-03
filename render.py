@@ -26,10 +26,10 @@ def save(name):
 # ------------------------------------------------ 1. internal dashboard (from snapshot)
 feats = snap['features']; grid = snap['grid']
 rows = sorted(feats.values(), key=lambda m: (m['sid'], m['pid'], m['fid']))
-fig = plt.figure(figsize=(CW, 5.3))
-ax = fig.add_axes([0, 0, 1, 0.955]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+fig = plt.figure(figsize=(CW, 4.1))
+ax = fig.add_axes([0, 0, 1, 0.94]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
 cols = ['AIL', 'Priv.', 'Inc.', 'Sev.', 'Act.', 'All']
-lw = 0.44; cw = (1 - lw) / len(cols); rh = 1 / (len(rows) + 1.3)
+lw = 0.5; cw = (1 - lw) / len(cols); rh = 1 / (len(rows) + 1.3)
 ax.add_patch(Rectangle((0, 1 - rh * 1.3), 1, rh * 1.3, fc='#263238'))
 ax.text(0.01, 1 - rh * 0.65, 'Feature ID', color='white', va='center', fontsize=7.5, weight='bold')
 for j, c in enumerate(cols):
@@ -41,8 +41,7 @@ for i, m in enumerate(rows):
         ax.plot([0, 1], [y + rh, y + rh], color='#263238', lw=0.8); prev = m['pid']
     g = grid.get(m['fid'], {'Privacy': 'G', 'Incident': 'G', 'max': '-', 'n': 0})
     ax.add_patch(Rectangle((0, y), lw, rh, fc='#F5F5F5' if i % 2 else 'white', ec='none'))
-    ax.text(0.01, y + rh * .67, m['fid'].replace('FID-', ''), fontsize=7, weight='bold', va='center')
-    ax.text(0.01, y + rh * .28, m['public_name'], fontsize=6.5, va='center', color='#37474F')
+    ax.text(0.01, y + rh * .5, m['fid'].replace('FID-', '') + '  ' + m['public_name'], fontsize=6.5, va='center')
     act = 'K2' if not m['enabled'] else ('K1' if m['ail_effective'] != m['ail'] else ('K0' if 'A' in (g['Privacy'], g['Incident']) else '-'))
     rank = {'G': 0, 'A': 1, 'R': 2}
     ov = max([g['Privacy'], g['Incident']] + (['R'] if not m['enabled'] else []), key=lambda k: rank[k])
@@ -54,13 +53,13 @@ for i, m in enumerate(rows):
         x = lw + cw * j
         ax.add_patch(Rectangle((x, y), cw, rh, fc=c, ec='white', lw=0.8))
         ax.text(x + cw / 2, y + rh / 2, t, ha='center', va='center', fontsize=7, weight='bold', color='black' if j == 0 else 'white')
-fig.text(0.0, 0.975, 'Internal FID dashboard at request 25,000', fontsize=8, weight='bold')
+fig.text(0.0, 0.965, 'Internal FID dashboard at request 25,000', fontsize=8, weight='bold')
 save('internal_dashboard')
 
 # ------------------------------------------------ 2. public transparency page
 pub = snap['public']
-fig = plt.figure(figsize=(CW, 3.6))
-ax = fig.add_axes([0, 0.05, 1, 0.86]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+fig = plt.figure(figsize=(CW, 3.0))
+ax = fig.add_axes([0, 0.06, 1, 0.84]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
 items = sorted(pub.items()); rh = 1 / (len(items) + 1)
 ax.add_patch(Rectangle((0, 1 - rh), 1, rh, fc='#ECEFF1'))
 ax.text(0.02, 1 - rh / 2, 'AI feature', fontsize=7.5, weight='bold', va='center')
