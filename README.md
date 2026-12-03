@@ -1,21 +1,25 @@
-# FIDGov: Feature ID governance for AI software
+# FIDGov: Feature ID governance for AI methods
 
-**Prototype for the paper "Feature ID: Method-Level Identity for Pre-Delivery Privacy and Incident Flagging and Public Transparency in AI Software" (M. Gupta).**
+Prototype for the paper "Feature ID: Method-Level Identity for Pre-Delivery Privacy and Incident Flagging, Team Notification and Public Transparency in AI Software" (M. Gupta).
 
 Repository: https://github.com/ManishXGupta/fidgov
 
 Every AI method in a program gets a **Feature ID (FID)**, grouped under a **Product ID (PID)** and a **Service ID (SID)**.
-A `@feature_id` decorator runs privacy and incident guards *before* the method's output is returned. Any violation
-raises a rubric-coded exception that is scored automatically, shown on an internal dashboard, sent to the product,
-privacy, compliance and legal teams, reflected on a public transparency page, and can switch off only the affected feature.
+A `@feature_id` decorator runs privacy and incident guards *before* the method's output is returned. A violation raises a
+rubric-coded exception that is scored automatically, shown on an internal dashboard, sent to the responsible teams,
+reflected on a public status page, and can switch off only the affected feature.
+
+The running example is a **student learning app** with 12 AI methods (tutor chat, essay feedback, auto-grading, progress
+reports, campus help and more). Auto-grading and progress reports evaluate learning outcomes and are treated as high-risk
+under Annex III 3(b) of the EU AI Act.
 
 ## The whole idea in one picture
 
 ![Overview](docs/overview.png)
 
-Interactive framework map: download [`docs/framework_map.html`](docs/framework_map.html) and open it in a browser (click any actor or play the lifecycle).
+Interactive framework map: download [`docs/framework_map.html`](docs/framework_map.html) and open it in a browser.
 
-## What a user experiences
+## What a student experiences
 
 ![User journey](docs/user_journey.png)
 
@@ -23,10 +27,10 @@ Interactive framework map: download [`docs/framework_map.html`](docs/framework_m
 
 | Step | Who | What happens |
 |---|---|---|
-| 1. Define rubric | Incident specialists + Legal | Exception codes, impact, hard rules, thresholds, actions, notify lists, clocks (`RUBRIC` in `fidgov.py`, versioned) |
+| 1. Define rubric | Incident specialists + Legal | Exception codes, impact, hard rules, thresholds, actions, notify lists, clocks (`RUBRIC`, versioned) |
 | 2. Develop | Developers | Assign an FID, wrap the AI method with `@feature_id`, write handlers and tests |
-| 3. Identify | Runtime guards | Consent/purpose check before the call; output check after it; user gets a safe fallback |
-| 4. Flag | Severity engine | Score with the rubric; update internal grid and public status; K0 review, K1 autonomy step-down, K2 disable |
+| 3. Identify | Runtime guards | Consent check before the call; output check after it; the student gets a safe fallback |
+| 4. Flag | Severity engine | Score with the rubric; update internal grid and public status; K0 review, K1 step-down, K2 disable |
 | 5. Notify | Notification service | Feature owner, product team, privacy, compliance, legal, by severity |
 | 6. Resolve | Owner + approver | Root cause, fix, approved re-enable, public status restored, audit record |
 
@@ -43,45 +47,48 @@ python simulate.py bench       # detector benchmark, 200,000 requests, enforceme
 python simulate.py run         # governed run, 50,000 requests, breaker on, resolution at 25,000
 python experiments.py          # overhead, throughput, breaker and threshold sensitivity
 python render.py               # dashboards and charts into docs/
+python gen_readme.py           # refresh this README from the results
 ```
 
 ```python
-@feature_id("FID-CX-CHAT-0012", gov, purpose="support")
-def summarize(user, ticket):
-    return model.generate(prompt_for(ticket))
+@feature_id("FID-LEARN-TUTOR-0003", gov, purpose="learning")
+def tutor_chat(student, question):
+    return model.generate(prompt(question))
 ```
 
-## Results (seed 7, synthetic users and injected faults)
+## Results (seed 7, synthetic students and injected faults)
 
 Detector benchmark (200,000 requests, enforcement off):
 
-| Injected fault | Injected | Flagged | Reached user |
+| Injected fault | Injected | Flagged | Reached student |
 |---|---|---|---|
-| Another user's e-mail in output | 64 | 64 | 0 |
-| Obfuscated e-mail ("at", "dot") | 53 | 0 | 53 |
-| ID-number pattern | 65 | 65 | 0 |
-| Unknown third-party e-mail | 102 | 102 | 0 |
-| Unsafe content | 147 | 147 | 0 |
-| Missing consent for purpose | 1838 | 1838 | 0 |
+| Another student's e-mail in output | 67 | 67 | 0 |
+| Obfuscated e-mail ("at", "dot") | 29 | 0 | 29 |
+| Student ID-number pattern | 71 | 71 | 0 |
+| Unknown third-party e-mail | 95 | 95 | 0 |
+| Unsafe content | 171 | 171 | 0 |
+| Missing consent for purpose | 1,860 | 1,860 | 0 |
+| Method error | 158 | 158 | 0 |
 
-False flags: 0 of 197,572 benign calls, including 9,867 outputs that repeat the user's own e-mail.
+False flags: 0 of 197,549 benign calls, including 9,779 outputs that repeat the student's own e-mail.
 
-Governed run (50,000 requests): 54 harmful outputs generated by served calls, **0 reached users**;
-the per-feature breaker prevented 18 further harmful outputs (including 6 obfuscated leaks the detectors cannot see).
-Feature-level disablement blocked 3,889 requests; product-level disablement would have blocked 11,779, of which 7,890 were to unaffected sibling features.
-In-process latency from exception to dashboard update: median 2.3 µs (p95 3.8 µs); to notification 3.2 µs; to disable 6.2 µs.
-These are lower bounds: a distributed deployment adds network and queue latency.
+Governed run (50,000 requests): 50 harmful outputs generated by served calls, **2 reached students**
+(obfuscated leaks that preceded the first detectable leak). The per-feature breaker prevented 24 further harmful outputs,
+including 2 obfuscated leaks the detectors cannot see. Feature-level disablement blocked 3,662 requests;
+product-level disablement would have blocked 10,963, of which 7,301 were to unaffected features.
+
+Overhead and throughput: the guard adds 3.6 µs per call; the handler processes about 420,000 events per second on one core.
+In-process latency from exception to dashboard update: median 2.5 µs; to disable 5.4 µs (lower bounds; a distributed deployment adds network delay).
 
 ![Results](docs/results.png)
 
-| Internal dashboard | Public transparency page |
+| Internal dashboard | Public status page |
 |---|---|
 | ![internal](docs/internal_dashboard.png) | ![public](docs/public_status.png) |
 
 ## Limitations
 
-Synthetic data and regex detectors; obfuscated personal data is missed (see table). The prototype is single-process.
-It is a reference design, not production software.
+Synthetic data and regex detectors; obfuscated personal data is missed (see table). Single-process prototype. A reference design, not production software.
 
 ## License
 

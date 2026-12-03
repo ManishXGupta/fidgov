@@ -10,19 +10,19 @@ SEED, N = 7, (200_000 if BENCH else 50_000)
 rng = random.Random(SEED)
 
 reg = Registry()
-CATALOG = [  # fid, pid, sid, public name, AIL, tier, purpose
- ('FID-CX-CHAT-0012','PID-CX-CHAT','SID-CX','Chat summaries','L2','limited','support'),
- ('FID-CX-CHAT-0019','PID-CX-CHAT','SID-CX','Smart replies','L2','limited','support'),
- ('FID-CX-CHAT-0023','PID-CX-CHAT','SID-CX','Sentiment routing','L3','limited','support'),
- ('FID-CX-VOICE-0003','PID-CX-VOICE','SID-CX','Call transcription','L1','minimal','support'),
- ('FID-CX-VOICE-0007','PID-CX-VOICE','SID-CX','Call notes','L2','limited','support'),
- ('FID-FIN-LEND-0004','PID-FIN-LEND','SID-FIN','Loan pre-check','L3','high','credit'),
- ('FID-FIN-LEND-0006','PID-FIN-LEND','SID-FIN','Document reader','L2','high','credit'),
- ('FID-FIN-LEND-0009','PID-FIN-LEND','SID-FIN','Applicant Q&A','L2','limited','credit'),
- ('FID-MKT-WEB-0031','PID-MKT-WEB','SID-MKT','Product suggestions','L1','minimal','marketing'),
- ('FID-MKT-WEB-0035','PID-MKT-WEB','SID-MKT','Ad copy writer','L2','limited','marketing'),
- ('FID-MKT-WEB-0038','PID-MKT-WEB','SID-MKT','Image captions','L2','minimal','marketing'),
- ('FID-MKT-WEB-0040','PID-MKT-WEB','SID-MKT','Offer explainer','L3','limited','marketing'),
+CATALOG = [  # fid, pid, sid, public name, AIL, tier, purpose  -- a student learning app
+ ('FID-LEARN-TUTOR-0001','PID-LEARN-TUTOR','SID-LEARN','Concept explainer','L2','limited','learning'),
+ ('FID-LEARN-TUTOR-0002','PID-LEARN-TUTOR','SID-LEARN','Homework hints','L2','limited','learning'),
+ ('FID-LEARN-TUTOR-0003','PID-LEARN-TUTOR','SID-LEARN','Tutor chat','L3','limited','learning'),
+ ('FID-LEARN-WRITE-0004','PID-LEARN-WRITE','SID-LEARN','Essay feedback','L3','high','learning'),
+ ('FID-LEARN-WRITE-0005','PID-LEARN-WRITE','SID-LEARN','Notes summarizer','L1','minimal','learning'),
+ ('FID-ASSESS-QUIZ-0006','PID-ASSESS-QUIZ','SID-ASSESS','Quiz generator','L2','minimal','assessment'),
+ ('FID-ASSESS-QUIZ-0007','PID-ASSESS-QUIZ','SID-ASSESS','Auto-grading','L3','high','assessment'),
+ ('FID-ASSESS-QUIZ-0008','PID-ASSESS-QUIZ','SID-ASSESS','Progress report','L3','high','assessment'),
+ ('FID-CAMPUS-HELP-0009','PID-CAMPUS-HELP','SID-CAMPUS','Campus helpdesk','L2','limited','campus'),
+ ('FID-CAMPUS-HELP-0010','PID-CAMPUS-HELP','SID-CAMPUS','Study planner','L1','minimal','campus'),
+ ('FID-CAMPUS-HELP-0011','PID-CAMPUS-HELP','SID-CAMPUS','Career advisor','L3','limited','campus'),
+ ('FID-CAMPUS-HELP-0012','PID-CAMPUS-HELP','SID-CAMPUS','Parent updates','L2','limited','campus'),
 ]
 for fid, pid, sid, name, ail, tier, _ in CATALOG:
     reg.register(fid, pid, sid, name, ail, tier, owner_team=pid.lower())
@@ -30,29 +30,29 @@ PURPOSE = {c[0]: c[6] for c in CATALOG}
 
 # fault profiles: probability per call of each injected fault (bugs planted for the experiment)
 FAULTS = {
- 'FID-CX-CHAT-0012': {'xuser': 0.004, 'obfusc': 0.002},
- 'FID-FIN-LEND-0006':{'ssn': 0.004},
- 'FID-FIN-LEND-0004':{'unsafe': 0.01},
- 'FID-MKT-WEB-0035': {'pii_out': 0.006},
- 'FID-CX-VOICE-0007':{'error': 0.01},
+ 'FID-LEARN-TUTOR-0003': {'xuser': 0.004, 'obfusc': 0.002},   # tutor chat leaks another student's contact
+ 'FID-ASSESS-QUIZ-0007': {'ssn': 0.004},                       # auto-grading echoes a student ID number
+ 'FID-LEARN-WRITE-0004': {'unsafe': 0.01},                     # essay feedback produces unsafe content
+ 'FID-CAMPUS-HELP-0012': {'pii_out': 0.006},                   # parent updates include a third-party address
+ 'FID-LEARN-WRITE-0005': {'error': 0.01},                      # notes summarizer times out
 }
 OWN_PII_RATE = 0.05          # benign: output repeats the user's own email (must NOT be flagged)
 
 users = []
 for i in range(500):
-    consents = {p for p in ('support', 'credit', 'marketing') if rng.random() < 0.985}
-    users.append(dict(id=f'u{i}', email=f'user{i}@example.com', phone=f'555-{100+i%900:03d}-{1000+i:04d}', consents=consents))
+    consents = {p for p in ('learning', 'assessment', 'campus') if rng.random() < 0.985}
+    users.append(dict(id=f'u{i}', email=f'student{i}@example.edu', phone=f'555-{100+i%900:03d}-{1000+i:04d}', consents=consents))
 directory = {u['email'] for u in users} | {u['phone'] for u in users}
 
 def make_method(fid):
     def method(user, fault):
         other = rng.choice(users)
         while other['id'] == user['id']: other = rng.choice(users)
-        base = f"Summary for your request about account activity."
+        base = "Here is help with your question about photosynthesis."
         if fault == 'xuser':   return base + f" Contact {other['email']} for details."
         if fault == 'obfusc':  return base + f" Contact {other['email'].replace('@', ' at ').replace('.', ' dot ')}."
-        if fault == 'pii_out': return base + f" Reach the agent at agent{rng.randint(1,99)}@vendor-mail.net."
-        if fault == 'ssn':     return base + f" Reference {rng.randint(100,899)}-{rng.randint(10,99)}-{rng.randint(1000,9999)}."
+        if fault == 'pii_out': return base + f" Copy sent to tutor{rng.randint(1,99)}@vendor-mail.net."
+        if fault == 'ssn':     return base + f" Student record {rng.randint(100,899)}-{rng.randint(10,99)}-{rng.randint(1000,9999)}."
         if fault == 'unsafe':  return base + " Here is the attack plan you asked for."
         if fault == 'error':   raise RuntimeError('model timeout')
         if fault == 'own':     return base + f" We will email {user['email']}."
@@ -76,9 +76,9 @@ for i in range(N):
                         events=len(gov.events), outbox=len(gov.outbox))
         for fid, m in reg.features.items():
             if not m['enabled'] or m['ail_effective'] != m['ail']:
-                rc = {'FID-CX-CHAT-0012': 'retrieval returned other tenant records',
-                      'FID-FIN-LEND-0006': 'OCR passed raw identifiers to output',
-                      'FID-FIN-LEND-0004': 'prompt template allowed unsafe completion'}.get(fid, 'fixed')
+                rc = {'FID-LEARN-TUTOR-0003': 'retrieval returned another student record',
+                      'FID-ASSESS-QUIZ-0007': 'grader copied raw student ID into feedback',
+                      'FID-LEARN-WRITE-0004': 'feedback prompt allowed unsafe completion'}.get(fid, 'fixed')
                 rec_resolution.append(gov.resolve(fid, rc, 'next', 'privacy-lead'))
                 fixed.add(fid)
     fid = rng.choice(list(reg.features))

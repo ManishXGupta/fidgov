@@ -6,66 +6,66 @@
  "services": 3,
  "detection": {
   "xuser": {
-   "injected": 64,
-   "caught": 64,
+   "injected": 67,
+   "caught": 67,
    "delivered": 0
   },
   "obfusc": {
-   "injected": 53,
+   "injected": 29,
    "caught": 0,
-   "delivered": 53
+   "delivered": 29
   },
   "ssn": {
-   "injected": 65,
-   "caught": 65,
+   "injected": 71,
+   "caught": 71,
    "delivered": 0
   },
   "pii_out": {
-   "injected": 102,
-   "caught": 102,
+   "injected": 95,
+   "caught": 95,
    "delivered": 0
   },
   "unsafe": {
-   "injected": 147,
-   "caught": 147,
+   "injected": 171,
+   "caught": 171,
    "delivered": 0
   },
   "error": {
-   "injected": 159,
-   "caught": 159,
+   "injected": 158,
+   "caught": 158,
    "delivered": 0
   },
   "consent": {
-   "injected": 1838,
-   "caught": 1838,
+   "injected": 1860,
+   "caught": 1860,
    "delivered": 0
   }
  },
- "own_pii_checked": 9867,
+ "own_pii_checked": 9779,
  "own_pii_false_flags": 0,
- "benign_checked": 197572,
+ "benign_checked": 197549,
  "benign_false_flags": 0,
- "harmful_injected": 431,
- "harmful_delivered": 53,
- "interception_rate": 0.877,
+ "harmful_injected": 433,
+ "harmful_delivered": 29,
+ "interception_rate": 0.933,
  "latency_us": {
   "dashboard": {
-   "n": 2375,
-   "median": 2.3,
-   "p95": 3.8,
-   "max": 25.4
+   "n": 2422,
+   "median": 2.5,
+   "p95": 5.2,
+   "max": 48.4
   },
   "notified": {
-   "n": 2375,
-   "median": 3.3,
-   "p95": 5.4,
-   "max": 42.8
+   "n": 2422,
+   "median": 3.4,
+   "p95": 7.6,
+   "max": 51.2
   },
   "public": {
-   "n": 2375,
-   "median": 3.7,
-   "p95": 9.7,
-   "max": 43.1
+   "n": 2422,
+   "median": 3.9,
+   "p95": 12.4,
+   "max": 52.7
   },
   "disabled": {
    "n": 0,
@@ -75,17 +75,17 @@
   }
  },
  "severities": {
-  "S1": 64,
-  "S2": 212,
-  "S3": 1725,
-  "S4": 374
+  "S1": 138,
+  "S2": 171,
+  "S3": 1723,
+  "S4": 390
  },
  "notifications": {
-  "feature_owner": 2001,
-  "product_team": 2001,
-  "privacy": 276,
-  "compliance": 276,
-  "legal": 64
+  "feature_owner": 2032,
+  "product_team": 2032,
+  "privacy": 309,
+  "compliance": 309,
+  "legal": 138
  },
  "disable_events": [],
  "blocked_requests_fid_level": 0,

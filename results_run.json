@@ -11,18 +11,18 @@
    "delivered": 0
   },
   "obfusc": {
-   "injected": 0,
+   "injected": 2,
    "caught": 0,
-   "delivered": 0
+   "delivered": 2
   },
   "ssn": {
-   "injected": 3,
-   "caught": 3,
+   "injected": 1,
+   "caught": 1,
    "delivered": 0
   },
   "pii_out": {
-   "injected": 32,
-   "caught": 32,
+   "injected": 28,
+   "caught": 28,
    "delivered": 0
   },
   "unsafe": {
@@ -31,106 +31,106 @@
    "delivered": 0
   },
   "error": {
-   "injected": 45,
-   "caught": 45,
+   "injected": 51,
+   "caught": 51,
    "delivered": 0
   },
   "consent": {
-   "injected": 437,
-   "caught": 437,
+   "injected": 412,
+   "caught": 412,
    "delivered": 0
   }
  },
- "own_pii_checked": 2263,
+ "own_pii_checked": 2292,
  "own_pii_false_flags": 0,
- "benign_checked": 45846,
+ "benign_checked": 45825,
  "benign_false_flags": 0,
- "harmful_injected": 54,
- "harmful_delivered": 0,
- "interception_rate": 1.0,
+ "harmful_injected": 50,
+ "harmful_delivered": 2,
+ "interception_rate": 0.96,
  "latency_us": {
   "dashboard": {
-   "n": 536,
-   "median": 2.3,
-   "p95": 3.8,
-   "max": 21.7
+   "n": 511,
+   "median": 2.5,
+   "p95": 3.7,
+   "max": 15.4
   },
   "notified": {
-   "n": 536,
-   "median": 3.2,
-   "p95": 5.3,
-   "max": 23.9
+   "n": 511,
+   "median": 3.3,
+   "p95": 5.0,
+   "max": 16.2
   },
   "public": {
-   "n": 536,
-   "median": 3.6,
-   "p95": 5.8,
-   "max": 24.3
+   "n": 511,
+   "median": 3.7,
+   "p95": 5.5,
+   "max": 16.6
   },
   "disabled": {
    "n": 2,
-   "median": 6.2,
-   "p95": 7.1,
-   "max": 7.1
+   "median": 5.4,
+   "p95": 5.4,
+   "max": 5.4
   }
  },
  "severities": {
-  "S1": 1,
-  "S2": 4,
-  "S3": 435,
-  "S4": 96
+  "S1": 2,
+  "S2": 1,
+  "S3": 407,
+  "S4": 101
  },
  "notifications": {
-  "feature_owner": 443,
-  "product_team": 443,
-  "privacy": 8,
-  "compliance": 8,
-  "legal": 1
+  "feature_owner": 413,
+  "product_team": 413,
+  "privacy": 6,
+  "compliance": 6,
+  "legal": 2
  },
  "disable_events": [
   {
-   "fid": "FID-CX-CHAT-0012",
-   "code": "PRIV-XUSER",
+   "fid": "FID-ASSESS-QUIZ-0007",
+   "code": "PRIV-PII-OUT",
    "sev": "S1"
   },
   {
-   "fid": "FID-FIN-LEND-0006",
-   "code": "PRIV-PII-OUT",
-   "sev": "S2"
+   "fid": "FID-LEARN-TUTOR-0003",
+   "code": "PRIV-XUSER",
+   "sev": "S1"
   }
  ],
- "blocked_requests_fid_level": 3889,
- "blocked_requests_product_level": 11779,
- "collateral_healthy_blocked_product_level": 7890,
+ "blocked_requests_fid_level": 3662,
+ "blocked_requests_product_level": 10963,
+ "collateral_healthy_blocked_product_level": 7301,
  "harm_prevented_by_disable": {
-  "ssn": 3,
-  "obfusc": 6,
-  "xuser": 9
+  "ssn": 12,
+  "xuser": 10,
+  "obfusc": 2
  },
  "resolutions": [
   {
-   "fid": "FID-CX-CHAT-0012",
-   "root_cause": "retrieval returned other tenant records",
+   "fid": "FID-LEARN-TUTOR-0003",
+   "root_cause": "retrieval returned another student record",
+   "fixed_version": "next",
+   "approver": "privacy-lead",
+   "closed": 4,
+   "t": 287.02372208
+  },
+  {
+   "fid": "FID-LEARN-WRITE-0004",
+   "root_cause": "feedback prompt allowed unsafe completion",
+   "fixed_version": "next",
+   "approver": "privacy-lead",
+   "closed": 34,
+   "t": 287.023729433
+  },
+  {
+   "fid": "FID-ASSESS-QUIZ-0007",
+   "root_cause": "grader copied raw student ID into feedback",
    "fixed_version": "next",
    "approver": "privacy-lead",
    "closed": 2,
-   "t": 117.531972405
-  },
-  {
-   "fid": "FID-FIN-LEND-0004",
-   "root_cause": "prompt template allowed unsafe completion",
-   "fixed_version": "next",
-   "approver": "privacy-lead",
-   "closed": 58,
-   "t": 117.531979031
-  },
-  {
-   "fid": "FID-FIN-LEND-0006",
-   "root_cause": "OCR passed raw identifiers to output",
-   "fixed_version": "next",
-   "approver": "privacy-lead",
-   "closed": 8,
-   "t": 117.531982484
+   "t": 287.023734403
   }
  ],
  "rubric": "2026.12-r1"
