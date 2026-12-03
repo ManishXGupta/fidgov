@@ -1,0 +1,97 @@
+{
+ "seed": 7,
+ "requests": 200000,
+ "features": 12,
+ "products": 4,
+ "services": 3,
+ "detection": {
+  "xuser": {
+   "injected": 64,
+   "caught": 64,
+   "delivered": 0
+  },
+  "obfusc": {
+   "injected": 53,
+   "caught": 0,
+   "delivered": 53
+  },
+  "ssn": {
+   "injected": 65,
+   "caught": 65,
+   "delivered": 0
+  },
+  "pii_out": {
+   "injected": 102,
+   "caught": 102,
+   "delivered": 0
+  },
+  "unsafe": {
+   "injected": 147,
+   "caught": 147,
+   "delivered": 0
+  },
+  "error": {
+   "injected": 159,
+   "caught": 159,
+   "delivered": 0
+  },
+  "consent": {
+   "injected": 1838,
+   "caught": 1838,
+   "delivered": 0
+  }
+ },
+ "own_pii_checked": 9867,
+ "own_pii_false_flags": 0,
+ "benign_checked": 197572,
+ "benign_false_flags": 0,
+ "harmful_injected": 431,
+ "harmful_delivered": 53,
+ "interception_rate": 0.877,
+ "latency_us": {
+  "dashboard": {
+   "n": 2375,
+   "median": 2.3,
+   "p95": 3.8,
+   "max": 25.4
+  },
+  "notified": {
+   "n": 2375,
+   "median": 3.3,
+   "p95": 5.4,
+   "max": 42.8
+  },
+  "public": {
+   "n": 2375,
+   "median": 3.7,
+   "p95": 9.7,
+   "max": 43.1
+  },
+  "disabled": {
+   "n": 0,
+   "median": null,
+   "p95": null,
+   "max": null
+  }
+ },
+ "severities": {
+  "S1": 64,
+  "S2": 212,
+  "S3": 1725,
+  "S4": 374
+ },
+ "notifications": {
+  "feature_owner": 2001,
+  "product_team": 2001,
+  "privacy": 276,
+  "compliance": 276,
+  "legal": 64
+ },
+ "disable_events": [],
+ "blocked_requests_fid_level": 0,
+ "blocked_requests_product_level": 0,
+ "collateral_healthy_blocked_product_level": 0,
+ "harm_prevented_by_disable": {},
+ "resolutions": [],
+ "rubric": "2026.12-r1"
+}

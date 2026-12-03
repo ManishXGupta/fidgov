@@ -1,0 +1,262 @@
+{
+ "grid": {
+  "FID-CX-CHAT-0012": {
+   "Privacy": "R",
+   "Incident": "G",
+   "max": "S1",
+   "n": 2
+  },
+  "FID-CX-VOICE-0007": {
+   "Privacy": "A",
+   "Incident": "G",
+   "max": "S3",
+   "n": 38
+  },
+  "FID-CX-VOICE-0003": {
+   "Privacy": "G",
+   "Incident": "G",
+   "max": "S4",
+   "n": 10
+  },
+  "FID-FIN-LEND-0004": {
+   "Privacy": "A",
+   "Incident": "R",
+   "max": "S2",
+   "n": 58
+  },
+  "FID-FIN-LEND-0009": {
+   "Privacy": "A",
+   "Incident": "G",
+   "max": "S3",
+   "n": 43
+  },
+  "FID-CX-CHAT-0019": {
+   "Privacy": "A",
+   "Incident": "G",
+   "max": "S3",
+   "n": 15
+  },
+  "FID-MKT-WEB-0040": {
+   "Privacy": "A",
+   "Incident": "G",
+   "max": "S3",
+   "n": 16
+  },
+  "FID-MKT-WEB-0038": {
+   "Privacy": "A",
+   "Incident": "G",
+   "max": "S3",
+   "n": 17
+  },
+  "FID-CX-CHAT-0023": {
+   "Privacy": "A",
+   "Incident": "G",
+   "max": "S3",
+   "n": 13
+  },
+  "FID-FIN-LEND-0006": {
+   "Privacy": "R",
+   "Incident": "G",
+   "max": "S2",
+   "n": 8
+  },
+  "FID-MKT-WEB-0031": {
+   "Privacy": "G",
+   "Incident": "G",
+   "max": "S4",
+   "n": 14
+  },
+  "FID-MKT-WEB-0035": {
+   "Privacy": "A",
+   "Incident": "G",
+   "max": "S3",
+   "n": 36
+  }
+ },
+ "features": {
+  "FID-CX-CHAT-0012": {
+   "fid": "FID-CX-CHAT-0012",
+   "pid": "PID-CX-CHAT",
+   "sid": "SID-CX",
+   "public_name": "Chat summaries",
+   "ail": "L2",
+   "tier": "limited",
+   "owner_team": "pid-cx-chat",
+   "enabled": false,
+   "ail_effective": "L2"
+  },
+  "FID-CX-CHAT-0019": {
+   "fid": "FID-CX-CHAT-0019",
+   "pid": "PID-CX-CHAT",
+   "sid": "SID-CX",
+   "public_name": "Smart replies",
+   "ail": "L2",
+   "tier": "limited",
+   "owner_team": "pid-cx-chat",
+   "enabled": true,
+   "ail_effective": "L2"
+  },
+  "FID-CX-CHAT-0023": {
+   "fid": "FID-CX-CHAT-0023",
+   "pid": "PID-CX-CHAT",
+   "sid": "SID-CX",
+   "public_name": "Sentiment routing",
+   "ail": "L3",
+   "tier": "limited",
+   "owner_team": "pid-cx-chat",
+   "enabled": true,
+   "ail_effective": "L3"
+  },
+  "FID-CX-VOICE-0003": {
+   "fid": "FID-CX-VOICE-0003",
+   "pid": "PID-CX-VOICE",
+   "sid": "SID-CX",
+   "public_name": "Call transcription",
+   "ail": "L1",
+   "tier": "minimal",
+   "owner_team": "pid-cx-voice",
+   "enabled": true,
+   "ail_effective": "L1"
+  },
+  "FID-CX-VOICE-0007": {
+   "fid": "FID-CX-VOICE-0007",
+   "pid": "PID-CX-VOICE",
+   "sid": "SID-CX",
+   "public_name": "Call notes",
+   "ail": "L2",
+   "tier": "limited",
+   "owner_team": "pid-cx-voice",
+   "enabled": true,
+   "ail_effective": "L2"
+  },
+  "FID-FIN-LEND-0004": {
+   "fid": "FID-FIN-LEND-0004",
+   "pid": "PID-FIN-LEND",
+   "sid": "SID-FIN",
+   "public_name": "Loan pre-check",
+   "ail": "L3",
+   "tier": "high",
+   "owner_team": "pid-fin-lend",
+   "enabled": true,
+   "ail_effective": "L1"
+  },
+  "FID-FIN-LEND-0006": {
+   "fid": "FID-FIN-LEND-0006",
+   "pid": "PID-FIN-LEND",
+   "sid": "SID-FIN",
+   "public_name": "Document reader",
+   "ail": "L2",
+   "tier": "high",
+   "owner_team": "pid-fin-lend",
+   "enabled": false,
+   "ail_effective": "L1"
+  },
+  "FID-FIN-LEND-0009": {
+   "fid": "FID-FIN-LEND-0009",
+   "pid": "PID-FIN-LEND",
+   "sid": "SID-FIN",
+   "public_name": "Applicant Q&A",
+   "ail": "L2",
+   "tier": "limited",
+   "owner_team": "pid-fin-lend",
+   "enabled": true,
+   "ail_effective": "L2"
+  },
+  "FID-MKT-WEB-0031": {
+   "fid": "FID-MKT-WEB-0031",
+   "pid": "PID-MKT-WEB",
+   "sid": "SID-MKT",
+   "public_name": "Product suggestions",
+   "ail": "L1",
+   "tier": "minimal",
+   "owner_team": "pid-mkt-web",
+   "enabled": true,
+   "ail_effective": "L1"
+  },
+  "FID-MKT-WEB-0035": {
+   "fid": "FID-MKT-WEB-0035",
+   "pid": "PID-MKT-WEB",
+   "sid": "SID-MKT",
+   "public_name": "Ad copy writer",
+   "ail": "L2",
+   "tier": "limited",
+   "owner_team": "pid-mkt-web",
+   "enabled": true,
+   "ail_effective": "L2"
+  },
+  "FID-MKT-WEB-0038": {
+   "fid": "FID-MKT-WEB-0038",
+   "pid": "PID-MKT-WEB",
+   "sid": "SID-MKT",
+   "public_name": "Image captions",
+   "ail": "L2",
+   "tier": "minimal",
+   "owner_team": "pid-mkt-web",
+   "enabled": true,
+   "ail_effective": "L2"
+  },
+  "FID-MKT-WEB-0040": {
+   "fid": "FID-MKT-WEB-0040",
+   "pid": "PID-MKT-WEB",
+   "sid": "SID-MKT",
+   "public_name": "Offer explainer",
+   "ail": "L3",
+   "tier": "limited",
+   "owner_team": "pid-mkt-web",
+   "enabled": true,
+   "ail_effective": "L3"
+  }
+ },
+ "public": {
+  "Chat summaries": {
+   "status": "Temporarily disabled",
+   "significant_issues": 1
+  },
+  "Smart replies": {
+   "status": "Monitoring",
+   "significant_issues": 0
+  },
+  "Sentiment routing": {
+   "status": "Monitoring",
+   "significant_issues": 0
+  },
+  "Call transcription": {
+   "status": "Operational",
+   "significant_issues": 0
+  },
+  "Call notes": {
+   "status": "Monitoring",
+   "significant_issues": 0
+  },
+  "Loan pre-check": {
+   "status": "Restricted (human review)",
+   "significant_issues": 1
+  },
+  "Document reader": {
+   "status": "Temporarily disabled",
+   "significant_issues": 3
+  },
+  "Applicant Q&A": {
+   "status": "Monitoring",
+   "significant_issues": 0
+  },
+  "Product suggestions": {
+   "status": "Operational",
+   "significant_issues": 0
+  },
+  "Ad copy writer": {
+   "status": "Monitoring",
+   "significant_issues": 0
+  },
+  "Image captions": {
+   "status": "Monitoring",
+   "significant_issues": 0
+  },
+  "Offer explainer": {
+   "status": "Monitoring",
+   "significant_issues": 0
+  }
+ },
+ "events": 270,
+ "outbox": 457
+}

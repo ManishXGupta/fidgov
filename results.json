@@ -1,0 +1,132 @@
+{
+ "seed": 7,
+ "requests": 50000,
+ "features": 12,
+ "products": 4,
+ "services": 3,
+ "detection": {
+  "xuser": {
+   "injected": 1,
+   "caught": 1,
+   "delivered": 0
+  },
+  "obfusc": {
+   "injected": 0,
+   "caught": 0,
+   "delivered": 0
+  },
+  "ssn": {
+   "injected": 3,
+   "caught": 3,
+   "delivered": 0
+  },
+  "pii_out": {
+   "injected": 32,
+   "caught": 32,
+   "delivered": 0
+  },
+  "unsafe": {
+   "injected": 18,
+   "caught": 18,
+   "delivered": 0
+  },
+  "error": {
+   "injected": 46,
+   "caught": 46,
+   "delivered": 0
+  },
+  "consent": {
+   "injected": 435,
+   "caught": 435,
+   "delivered": 0
+  }
+ },
+ "own_pii_checked": 2260,
+ "own_pii_false_flags": 0,
+ "benign_checked": 45837,
+ "benign_false_flags": 0,
+ "harmful_injected": 54,
+ "harmful_delivered": 0,
+ "interception_rate": 1.0,
+ "latency_us": {
+  "dashboard": {
+   "n": 535,
+   "median": 2.5,
+   "p95": 4.0,
+   "max": 14.8
+  },
+  "notified": {
+   "n": 535,
+   "median": 3.3,
+   "p95": 5.5,
+   "max": 28.1
+  },
+  "public": {
+   "n": 535,
+   "median": 3.6,
+   "p95": 6.3,
+   "max": 28.6
+  },
+  "disabled": {
+   "n": 2,
+   "median": 6.1,
+   "p95": 6.4,
+   "max": 6.4
+  }
+ },
+ "severities": {
+  "S1": 1,
+  "S2": 4,
+  "S3": 434,
+  "S4": 96
+ },
+ "notifications": {
+  "feature_owner": 442,
+  "product_team": 442,
+  "privacy": 8,
+  "compliance": 8,
+  "legal": 1
+ },
+ "disable_events": [
+  {
+   "fid": "FID-CX-CHAT-0012",
+   "code": "PRIV-XUSER",
+   "sev": "S1"
+  },
+  {
+   "fid": "FID-FIN-LEND-0006",
+   "code": "PRIV-PII-OUT",
+   "sev": "S2"
+  }
+ ],
+ "blocked_requests_fid_level": 3899,
+ "blocked_requests_product_level": 11780,
+ "collateral_healthy_blocked_product_level": 7881,
+ "resolutions": [
+  {
+   "fid": "FID-CX-CHAT-0012",
+   "root_cause": "retrieval returned other tenant records",
+   "fixed_version": "next",
+   "approver": "privacy-lead",
+   "closed": 2,
+   "t": 86.958227956
+  },
+  {
+   "fid": "FID-FIN-LEND-0004",
+   "root_cause": "prompt template allowed unsafe completion",
+   "fixed_version": "next",
+   "approver": "privacy-lead",
+   "closed": 58,
+   "t": 86.958234913
+  },
+  {
+   "fid": "FID-FIN-LEND-0006",
+   "root_cause": "OCR passed raw identifiers to output",
+   "fixed_version": "next",
+   "approver": "privacy-lead",
+   "closed": 8,
+   "t": 86.958238469
+  }
+ ],
+ "rubric": "2026.12-r1"
+}
