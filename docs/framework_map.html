@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature ID framework map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical system map for researchers, engineers, legal and policy readers
+   IDEA an atlas plate of the governance system: five lanes like strata, routes between stations
+   PICTURE the full map with every actor as a station and numbered routes; click to trace
+   COLOUR deep sea ground, sky routes, white stations, signal pink for the traced path
+   TYPE Hanken Grotesk 300 large title, Hanken Grotesk text
+   LAYOUT map left, key and details right on laptop; map then key stacked on phone */
+:root{color-scheme:dark;--bg:#0a2540;--lane:#0e2d4d;--lane2:#0c2846;--ink:#ffffff;--soft:#b9d3ea;--sky:#8fd3ff;--pink:#ff5c8a;--node:#123a62;--line:rgba(143,211,255,.38)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--soft);max-width:68ch;margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:600 15px "Hanken Grotesk",sans-serif;color:var(--ink);background:transparent;border:1px solid rgba(143,211,255,.5);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+aside{grid-template-columns:minmax(260px,1fr) minmax(0,2fr);align-items:start}
+.key{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));column-gap:12px}
+.scroll{overflow-x:auto;border-radius:10px}
+svg.map{display:block;width:100%;min-width:760px;height:auto;max-height:78vh}
+.lanebg{fill:var(--lane)}.lanebg.alt{fill:var(--lane2)}
+.lanelabel{fill:var(--sky);font:600 13px "Hanken Grotesk",sans-serif}
+.node rect{fill:var(--node);stroke:var(--sky);stroke-width:1.2;rx:9}
+.node text{fill:var(--ink);font:600 14px "Hanken Grotesk",sans-serif;text-anchor:middle;pointer-events:none}
+.node text.sub{font-weight:400;font-size:11.5px;fill:var(--soft)}
+.node{cursor:pointer}
+.node:focus-visible rect{stroke:var(--pink);stroke-width:2.5}
+.edge{fill:none;stroke:var(--line);stroke-width:1.6}
+.badge circle{fill:var(--bg);stroke:var(--sky);stroke-width:1.2}
+.badge text{fill:var(--sky);font:700 11px "Hanken Grotesk",sans-serif;text-anchor:middle;dominant-baseline:central}
+.dim .edge{stroke:rgba(143,211,255,.12)}
+.dim .badge{opacity:.25}
+.dim .node rect{opacity:.45}
+.edge.on{stroke:var(--pink);stroke-width:2.6}
+.badge.on{opacity:1}
+.badge.on circle{fill:var(--pink);stroke:var(--pink)}
+.badge.on text{fill:#fff}
+.node.on rect{opacity:1;stroke:var(--pink);stroke-width:2.2}
+aside{display:grid;gap:16px}
+.panel{background:var(--lane);border:1px solid rgba(143,211,255,.25);border-radius:12px;padding:16px 18px}
+.panel h2{font-size:20px;font-weight:600;margin:0 0 4px}
+.panel p{margin:0 0 8px;color:var(--soft)}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:none}
+.key li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:5px 6px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.4}
+.key li:hover,.key li.on{background:rgba(255,92,138,.16)}
+.key li.hide{display:none}
+.key b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--sky);color:var(--sky);font-size:11px}
+.key li.on b{background:var(--pink);border-color:var(--pink);color:#fff}
+.key .ph{display:block;font-size:12px;color:var(--sky)}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:900px){aside{grid-template-columns:minmax(0,1fr)}.key{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>Who touches a Feature ID, and when</h1>
+<p class="lede">Legal, incident specialists, developers, users, the control services and both dashboards, connected through one identifier per AI method. Select an actor to trace its links, or pick a phase.</p>
+<div class="bar" role="group" aria-label="Phase filter" id="phases"></div>
+<div class="grid">
+<div class="scroll"><svg class="map" id="map" viewBox="0 0 1000 620" role="img" aria-label="Map of actors and components in the Feature ID framework, connected by 24 numbered flows across governance, build, runtime, control and visibility lanes."></svg></div>
+<aside>
+<div class="panel" id="detail" aria-live="polite"><h2>Select an actor</h2><p>Click any station on the map to see its role and the flows that touch it. Click again or press Escape to clear.</p></div>
+<div class="panel"><h2>Flow key</h2><ol class="key" id="key"></ol></div>
+</aside>
+</div>
+<p class="note">Concept map for the paper "Feature ID: Method-Level Identity for Pre-Delivery Privacy and Incident Flagging, Team Notification and Public Transparency in AI Software". Lanes group actors by role; numbers follow the lifecycle order.</p>
+</main>
+<script>
+{
+const LANES=[['Governance',10],['Build',130],['Runtime',250],['Control',370],['Visibility',490]];
+const N={
+ legal:[130,70,'Legal & policy','obligations, clocks','Sets legal obligations, regulatory clocks (GDPR 72 h, AI Act Art. 73) and hard rules that force the top severity.'],
+ incident:[330,70,'Incident specialists','codes, thresholds','Define exception codes, impact scores, thresholds and automatic actions; update the rubric after each resolution.'],
+ rubric:[560,70,'Severity rubric','versioned config','The configuration that turns an exception into a severity and an action. Versioned, approved, loaded without redeploying code.'],
+ privacy:[800,70,'Privacy & compliance','approver','Review and approve rubric versions, receive S1 and S2 alerts, and approve re-enabling a feature after a fix.'],
+ registry:[330,190,'FID registry','SID / PID / FID','Holds every AI method\'s Feature ID grouped under its product and service, with owner, autonomy level, tier and enabled state.'],
+ ci:[560,190,'Build checks & tests','inject each code','Fail the build if an AI method lacks an FID or a handler; tests inject every rubric code before release.'],
+ dev:[800,190,'Developers','feature owners','Wrap each AI method with @feature_id, write handlers for its codes, fix root causes and ship new versions.'],
+ user:[130,310,'Users','people using AI','Send requests; never see faulty output. They get a safe reply, an honest notice, and a public status they can check.'],
+ feature:[330,310,'AI method','@feature_id','The function that calls a model. Its FID travels with every call, event and decision.'],
+ guards:[560,310,'Guards','policy + output','Check consent and purpose before the call and the output after it, before anything reaches the user.'],
+ evidence:[130,430,'Evidence & audit','snapshots, log','Stores every event with the rubric version, the snapshot taken before any rollback, and each approval.'],
+ action:[330,430,'Action engine','K0 / K1 / K2','Applies the rubric action: human review, autonomy step-down, or switching off only this FID.'],
+ severity:[560,430,'Severity engine','scores events','Scores each exception with the rubric: type, data sensitivity, users affected, autonomy, tier, confidence.'],
+ notify:[800,430,'Notifications','by severity','Alerts the feature owner and product team; adds privacy, compliance and legal for S1 and S2.'],
+ public:[130,550,'Public status page','no personal data','Shows each AI feature as Operational, Monitoring, Restricted or Temporarily disabled, with an issue count.'],
+ internal:[400,550,'Internal dashboard','FID grid','Privacy and Incident cells per FID in Green, Amber or Red, with severity and action, rolled up by product and service.'],
+ leaders:[630,550,'Leadership','roll-up view','See status rolled up from FID to product to service, worst status first.'],
+ regulators:[860,550,'Regulators','reports','Receive Art. 73 and GDPR breach reports drafted from the evidence when the rubric starts a clock.']};
+const PH=[['define','Define rubric'],['develop','Develop'],['identify','Identify'],['flag','Flag'],['notify','Notify'],['resolve','Resolve']];
+// [from,to,phase,text,control points (optional)]
+const E=[
+ ['legal','rubric','define','Legal and policy set obligations, clocks and hard rules in the rubric',[[345,-20]]],
+ ['incident','rubric','define','Incident specialists set codes, impact, thresholds and actions'],
+ ['privacy','rubric','define','Privacy and compliance approve each rubric version'],
+ ['rubric','dev','develop','Rubric codes tell developers which exceptions to raise and handle'],
+ ['dev','ci','develop','Developers add handlers and tests that inject every applicable code'],
+ ['ci','registry','develop','The build registers the method\'s FID under its PID and SID'],
+ ['registry','feature','develop','The FID is bound to the AI method through @feature_id'],
+ ['user','feature','identify','A user sends a request to the AI method'],
+ ['feature','guards','identify','Policy and output pass through the guards before delivery'],
+ ['guards','user','identify','On a violation the user gets a safe reply, never the faulty output',[[345,405]]],
+ ['guards','severity','flag','The guard raises a pseudonymized exception event tagged with the FID'],
+ ['rubric','severity','flag','The engine loads the approved rubric version to score the event',[[690,150],[690,370]]],
+ ['severity','internal','flag','The score sets the FID\'s Privacy or Incident cell Green, Amber or Red'],
+ ['severity','action','flag','Severity selects K0 review, K1 autonomy step-down or K2 disable'],
+ ['action','feature','flag','Only this FID is stepped down or switched off; siblings keep running'],
+ ['action','evidence','flag','A snapshot and the decision are logged before any change'],
+ ['action','public','flag','The public page shows the feature\'s status, with no personal data'],
+ ['severity','notify','notify','The alert is routed by severity'],
+ ['notify','dev','notify','The feature owner and product team get the FID, code and evidence link'],
+ ['notify','privacy','notify','Privacy, compliance and legal are alerted for S1 and S2',[[960,250]]],
+ ['internal','leaders','notify','Leadership sees status rolled up from FID to product to service'],
+ ['privacy','registry','resolve','After the fix ships, an approver re-enables the FID'],
+ ['evidence','regulators','resolve','Legal files Art. 73 or GDPR reports from the evidence when required'],
+ ['public','user','resolve','Users see the feature back to Operational',[[-60,430]]]];
+const W=150,H=50,svg=document.getElementById('map'),ns='http://www.w3.org/2000/svg';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function anchor(n,tx,ty){const[x,y]=N[n];const dx=tx-x,dy=ty-y;if(Math.abs(dx)/W>Math.abs(dy)/H)return[x+Math.sign(dx)*W/2,y];return[x,y+Math.sign(dy)*H/2]}
+let out='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(143,211,255,.7)"/></marker><marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>';
+LANES.forEach(([l,y],i)=>{out+=`<rect class="lanebg${i%2?' alt':''}" x="0" y="${y}" width="1000" height="120"/><text class="lanelabel" x="12" y="${y+18}">${l}</text>`});
+out+='<g id="edges">';
+E.forEach((e,i)=>{const[a,b,,,c]=e;const p1=c?c[0]:N[b],p2=c?c[c.length-1]:N[a];const s=anchor(a,p1[0],p1[1]),t=anchor(b,p2[0],p2[1]);
+ const d=!c?`M${s} L${t}`:c.length===1?`M${s} Q${c[0]} ${t}`:`M${s} C${c[0]} ${c[1]} ${t}`;
+ out+=`<path class="edge" id="e${i}" d="${d}" marker-end="url(#ah)"/>`});
+out+='</g><g id="nodes">';
+Object.entries(N).forEach(([k,[x,y,t,s]])=>{out+=`<g class="node" id="n-${k}" tabindex="0" role="button" aria-label="${esc(t)}"><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}"/><text x="${x}" y="${y-3}">${esc(t)}</text><text class="sub" x="${x}" y="${y+14}">${esc(s)}</text></g>`});
+out+='</g><g id="badges"></g>';
+svg.innerHTML=out;
+const bg=svg.querySelector('#badges');let bh='';
+E.forEach((e,i)=>{const p=svg.querySelector('#e'+i);const L=p.getTotalLength();const T={12:.62,22:.3,13:.5,9:.27};const m=p.getPointAtLength(L*(T[i]??.5));bh+=`<g class="badge" id="b${i}"><circle cx="${m.x.toFixed(1)}" cy="${m.y.toFixed(1)}" r="10"/><text x="${m.x.toFixed(1)}" y="${m.y.toFixed(1)}">${i+1}</text></g>`});
+bg.innerHTML=bh;
+const key=document.getElementById('key');
+key.innerHTML=E.map((e,i)=>`<li id="k${i}" data-i="${i}"><b>${i+1}</b><span><span class="ph">${PH.find(p=>p[0]===e[2])[1]}</span>${esc(e[3])}</span></li>`).join('');
+const bar=document.getElementById('phases');
+bar.innerHTML='<button data-p="all" aria-pressed="true">All flows</button>'+PH.map(([k,t],i)=>`<button data-p="${k}" aria-pressed="false">${i+1}. ${t}</button>`).join('')+'<button id="play" aria-pressed="false">Play the lifecycle</button>';
+const detail=document.getElementById('detail');
+function clear(){svg.classList.remove('dim');svg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));key.querySelectorAll('li').forEach(x=>x.classList.remove('on','hide'));svg.querySelectorAll('.edge').forEach(p=>p.setAttribute('marker-end','url(#ah)'))}
+function lightEdge(i){svg.querySelector('#e'+i).classList.add('on');svg.querySelector('#e'+i).setAttribute('marker-end','url(#ahp)');svg.querySelector('#b'+i).classList.add('on');document.getElementById('k'+i).classList.add('on');const[a,b]=E[i];svg.querySelector('#n-'+a).classList.add('on');svg.querySelector('#n-'+b).classList.add('on')}
+let sel=null,timer=null;
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('play').setAttribute('aria-pressed','false')}}
+function pick(k){stop();setPhase('all',false);if(sel===k){sel=null;clear();detail.innerHTML='<h2>Select an actor</h2><p>Click any station on the map to see its role and the flows that touch it.</p>';return}
+ sel=k;clear();svg.classList.add('dim');svg.querySelector('#n-'+k).classList.add('on');const ids=[];E.forEach((e,i)=>{if(e[0]===k||e[1]===k){lightEdge(i);ids.push(i)}});
+ detail.innerHTML=`<h2>${esc(N[k][2])}</h2><p>${esc(N[k][4])}</p><p><strong>Flows:</strong> ${ids.map(i=>i+1).join(', ')}</p>`}
+function setPhase(p,apply=true){bar.querySelectorAll('button[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));if(!apply)return;sel=null;clear();if(p==='all')return;svg.classList.add('dim');
+ E.forEach((e,i)=>{if(e[2]===p)lightEdge(i);else document.getElementById('k'+i).classList.add('hide')});const t=PH.find(x=>x[0]===p)[1];detail.innerHTML=`<h2>${esc(t)}</h2><p>Flows ${E.map((e,i)=>e[2]===p?i+1:null).filter(Boolean).join(', ')} are highlighted.</p>`}
+Object.keys(N).forEach(k=>{const g=svg.querySelector('#n-'+k);g.addEventListener('click',()=>pick(k));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(k)}})});
+bar.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='play'){if(timer){stop();return}play();return}stop();setPhase(b.dataset.p)});
+key.addEventListener('mouseover',ev=>{const li=ev.target.closest('li');if(!li||timer||sel)return;clear();svg.classList.add('dim');lightEdge(+li.dataset.i)});
+key.addEventListener('mouseleave',()=>{if(!timer&&!sel){const p=bar.querySelector('[aria-pressed=true][data-p]');setPhase(p?p.dataset.p:'all')}});
+key.addEventListener('click',ev=>{const li=ev.target.closest('li');if(!li)return;stop();sel=null;clear();svg.classList.add('dim');lightEdge(+li.dataset.i)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){stop();sel=null;clear();setPhase('all')}});
+function play(){sel=null;setPhase('all',false);clear();svg.classList.add('dim');document.getElementById('play').setAttribute('aria-pressed','true');let i=0;
+ const step=()=>{svg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));key.querySelectorAll('li').forEach(x=>x.classList.remove('on'));svg.querySelectorAll('.edge').forEach(p=>p.setAttribute('marker-end','url(#ah)'));
+  lightEdge(i);const e=E[i];detail.innerHTML=`<h2>Step ${i+1} of ${E.length}</h2><p><span style="color:var(--sky)">${PH.find(p=>p[0]===e[2])[1]}</span><br>${esc(e[3])}</p>`;document.getElementById('k'+i).scrollIntoView({block:'nearest'});i++;if(i>=E.length)stop()};
+ step();timer=setInterval(step,1600)}
+}
+</script>
+</body>
+</html>

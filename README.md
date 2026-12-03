@@ -9,11 +9,15 @@ A `@feature_id` decorator runs privacy and incident guards *before* the method's
 raises a rubric-coded exception that is scored automatically, shown on an internal dashboard, sent to the product,
 privacy, compliance and legal teams, reflected on a public transparency page, and can switch off only the affected feature.
 
+## The whole idea in one picture
+
+![Overview](docs/overview.png)
+
+Interactive framework map: download [`docs/framework_map.html`](docs/framework_map.html) and open it in a browser (click any actor or play the lifecycle).
+
 ## What a user experiences
 
 ![User journey](docs/user_journey.png)
-
-![Concept](docs/concept.png)
 
 ## End-to-end lifecycle
 

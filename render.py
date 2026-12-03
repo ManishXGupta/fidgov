@@ -171,3 +171,115 @@ side(rows[3] + 0.035, [('Resolution', True), ('Root cause fixed; approver', Fals
 for y in rows[:3]: ar(ax, 0.265, y + 0.01, 0.265, y - 0.004)
 save('user_journey')
 print('rendered')
+
+# ------------------------------------------------ 7. graphical overview (Fig. 1)
+import numpy as np
+from matplotlib.patches import Circle, Wedge, Polygon, Ellipse
+b2 = bench; r2 = run
+fig, ax = plt.subplots(figsize=(CW, 5.3)); ax.set_xlim(0, 100); ax.set_ylim(0, 156); ax.set_aspect('equal'); ax.axis('off')
+INK = '#263238'; BL = '#1565C0'; PU = '#6A1B9A'
+def T(x, y, s, fs=6.8, c=INK, b=False, ha='center', va='center', st='normal'):
+    ax.text(x, y, s, fontsize=fs, color=c, weight='bold' if b else 'normal', ha=ha, va=va, style=st, linespacing=1.1)
+def rbox(x, y, w, h, fc, ec='none', lw=0.6, r=1.5):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f'round,pad=0,rounding_size={r}', fc=fc, ec=ec, lw=lw))
+def arr(x1, y1, x2, y2, c=INK, lw=0.9, cs='arc3'):
+    ax.annotate('', xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle='-|>', lw=lw, color=c, connectionstyle=cs, shrinkA=0, shrinkB=0))
+def person(x, y, s=1, c=INK):
+    ax.add_patch(Circle((x, y + 2.6 * s), 1.6 * s, color=c))
+    ax.add_patch(FancyBboxPatch((x - 2.4 * s, y - 2.6 * s), 4.8 * s, 3.9 * s, boxstyle=f'round,pad=0,rounding_size={1.8*s}', color=c))
+def scale_icon(x, y, c=PU):
+    ax.plot([x, x], [y - 3.2, y + 3.2], color=c, lw=1.2); ax.plot([x - 4, x + 4], [y + 2.6, y + 2.6], color=c, lw=1.2)
+    for dx in (-4, 4):
+        ax.add_patch(Wedge((dx + x, y - 0.4), 1.9, 180, 360, color=c)); ax.plot([x + dx, x + dx], [y + 2.6, y - 0.4], color=c, lw=0.6)
+    ax.plot([x - 2, x + 2], [y - 3.2, y - 3.2], color=c, lw=1.4)
+def alert_icon(x, y, c='#E65100'):
+    ax.add_patch(Polygon([[x - 3.6, y - 3], [x + 3.6, y - 3], [x, y + 3.4]], closed=True, color=c)); T(x, y - 0.6, '!', fs=7.5, c='white', b=True)
+def doc_icon(x, y, c=PU):
+    ax.add_patch(Polygon([[x - 3, y - 4], [x + 3, y - 4], [x + 3, y + 2.4], [x + 1.4, y + 4], [x - 3, y + 4]], closed=True, fc='white', ec=c, lw=1))
+    for k in range(4): ax.plot([x - 1.9, x + 1.9], [y + 2 - k * 1.6, y + 2 - k * 1.6], color=c, lw=0.7)
+def code_icon(x, y, c=BL):
+    rbox(x - 4.2, y - 3.2, 8.4, 6.4, c, r=1.2); T(x, y, '</>', fs=7, c='white', b=True)
+def shield(x, y, c=G):
+    ax.add_patch(Polygon([[x - 3, y + 3.2], [x + 3, y + 3.2], [x + 3, y], [x, y - 3.6], [x - 3, y]], closed=True, color=c))
+    ax.plot([x - 1.4, x - 0.3, x + 1.6], [y + 0.2, y - 1, y + 1.6], color='white', lw=1.1)
+def gauge(x, y, r=5.2):
+    for a0, a1, c in ((120, 180, G), (60, 120, A), (0, 60, R)):
+        ax.add_patch(Wedge((x, y), r, a0, a1, width=1.9, color=c))
+    th = np.radians(35); ax.plot([x, x + (r - 1) * np.cos(th)], [y, y + (r - 1) * np.sin(th)], color=INK, lw=1.3)
+    ax.add_patch(Circle((x, y), 0.8, color=INK))
+def bell(x, y, c='#EF6C00'):
+    ax.add_patch(Polygon([[x - 3.2, y - 2], [x + 3.2, y - 2], [x + 2.2, y - 0.6], [x + 2.2, y + 1.6], [x, y + 3.4], [x - 2.2, y + 1.6], [x - 2.2, y - 0.6]], closed=True, color=c))
+    ax.add_patch(Circle((x, y - 2.8), 0.8, color=c))
+def grid_icon(x, y):
+    cl = [[G, A, G], [R, G, A], [G, G, G]]
+    for i in range(3):
+        for j in range(3):
+            ax.add_patch(Rectangle((x - 3.6 + j * 2.45, y + 1.3 - i * 2.45), 2.2, 2.2, color=cl[i][j]))
+def globe(x, y, r=3.6, c=BL):
+    ax.add_patch(Circle((x, y), r, fc='white', ec=c, lw=1.1)); ax.add_patch(Ellipse((x, y), r * 0.9, 2 * r, fc='none', ec=c, lw=0.8))
+    ax.plot([x - r, x + r], [y, y], color=c, lw=0.8)
+def check(x, y, r=3.4):
+    ax.add_patch(Circle((x, y), r, color=G)); ax.plot([x - 1.5, x - 0.3, x + 1.8], [y, y - 1.3, y + 1.4], color='white', lw=1.3)
+def step(y, n, label, fc):
+    rbox(0, y, 100, 19.5, fc, r=2)
+    ax.add_patch(Circle((4.6, y + 15.3), 3, color=INK)); T(4.6, y + 15.3, str(n), fs=7, c='white', b=True)
+    T(9.5, y + 15.3, label, fs=7.2, b=True, ha='left')
+
+T(50, 153, 'Feature ID: one identity for every AI method', fs=8, b=True)
+Y = [129, 108, 87, 66, 45]
+# 1 Define
+step(Y[0], 1, 'Define the rubric', '#F3E5F5')
+scale_icon(14, Y[0] + 8.6); T(14, Y[0] + 2.4, 'Legal & policy', fs=6.3)
+T(29, Y[0] + 8.2, '+', fs=9, b=True)
+alert_icon(43, Y[0] + 8.6); T(44, Y[0] + 2.4, 'Incident specialists', fs=6.3)
+arr(52, Y[0] + 8.4, 61, Y[0] + 8.4)
+doc_icon(66, Y[0] + 8.4); T(82, Y[0] + 8.4, 'Versioned\nseverity rubric', fs=6.4, b=True)
+# 2 Develop
+step(Y[1], 2, 'Develop: tag each AI method', '#E3F2FD')
+code_icon(14, Y[1] + 8.4); T(14, Y[1] + 2.4, 'Developers', fs=6.3)
+arr(19, Y[1] + 7, 26, Y[1] + 7)
+rbox(26.5, Y[1] + 4.4, 14, 5.2, INK, r=1); T(33.5, Y[1] + 7, 'SID', fs=6.6, c='white', b=True)
+arr(40.5, Y[1] + 7, 45, Y[1] + 7)
+rbox(45.5, Y[1] + 4.4, 14, 5.2, '#546E7A', r=1); T(52.5, Y[1] + 7, 'PID', fs=6.6, c='white', b=True)
+arr(59.5, Y[1] + 7, 64, Y[1] + 7)
+for k in range(3):
+    rbox(64.5, Y[1] + 1.4 + k * 4.3, 31, 3.7, BL, r=0.8); T(80, Y[1] + 3.25 + k * 4.3, f'FID  method_{3 - k}()', fs=6.1, c='white', b=True)
+# 3 Identify
+step(Y[2], 3, 'Identify before the user sees it', '#FFF8E1')
+person(12, Y[2] + 8.6); T(12, Y[2] + 2.4, 'User', fs=6.3)
+arr(17, Y[2] + 7.4, 25, Y[2] + 7.4)
+rbox(25.5, Y[2] + 3.4, 24, 8.4, 'white', ec=BL, lw=0.9, r=1.2); T(37.5, Y[2] + 9.2, 'AI method', fs=6.5, b=True); T(37.5, Y[2] + 5.6, 'tagged with FID', fs=5.6, c=BL)
+arr(49.5, Y[2] + 7.4, 53, Y[2] + 7.4)
+shield(57, Y[2] + 8.4); T(57, Y[2] + 2.4, 'Guards', fs=6.3)
+arr(60.6, Y[2] + 7.4, 64, Y[2] + 7.4)
+rbox(64.5, Y[2] + 3.4, 31, 8.4, '#ECEFF1', r=1.6); T(80, Y[2] + 7.6, 'Safe reply, not\nthe faulty output', fs=6.3)
+# 4 Flag and act
+step(Y[3], 4, 'Flag severity, act on that FID only', '#FFEBEE')
+gauge(15, Y[3] + 6.4); T(15, Y[3] + 2.0, 'S1 to S4', fs=6.3)
+arr(22, Y[3] + 7.4, 28, Y[3] + 7.4)
+for k, (t, c) in enumerate((('K0 review', A), ('K1 step-down', '#EF6C00'), ('K2 disable', R))):
+    rbox(28.5 + k * 22.2, Y[3] + 4.8, 21, 5.4, c, r=1.2); T(39 + k * 22.2, Y[3] + 7.5, t, fs=5.6, c='white', b=True)
+T(61.5, Y[3] + 2.0, 'other features keep running', fs=6.1, c=G, b=True, st='italic')
+# 5 Notify and show
+step(Y[4], 5, 'Notify teams and show status', '#E8F5E9')
+bell(15, Y[4] + 9); T(15, Y[4] + 2.4, 'Teams notified', fs=6.3)
+grid_icon(46, Y[4] + 8.6); T(46, Y[4] + 2.4, 'Internal dashboard', fs=6.3)
+globe(78, Y[4] + 8.8); T(78, Y[4] + 2.4, 'Public status page', fs=6.3)
+# 6 Resolve
+rbox(0, 24, 100, 19.5, '#E0F2F1', r=2)
+ax.add_patch(Circle((4.6, 39.3), 3, color=INK)); T(4.6, 39.3, '6', fs=7, c='white', b=True)
+T(9.5, 39.3, 'Resolve with human approval', fs=7.2, b=True, ha='left')
+check(15, 31); T(35, 31.5, 'Root cause fixed;\napprover re-enables', fs=6.4)
+arr(52, 31.5, 59, 31.5); T(77, 31.5, 'Status: Operational;\nlessons update rubric', fs=6.2, c=G, b=True)
+# loop back arrow (right edge) from resolve to rubric
+arr(99.3, 33, 99.3, 136, c=PU, lw=0.9)
+# results strip
+rbox(0, 0, 100, 21.5, INK, r=2)
+T(50, 18.2, 'Prototype results (synthetic, open source)', fs=6.8, c='white', b=True)
+caught = sum(b2['detection'][k]['caught'] for k in ('xuser', 'ssn', 'pii_out', 'unsafe')); inj = sum(b2['detection'][k]['injected'] for k in ('xuser', 'ssn', 'pii_out', 'unsafe'))
+stats = [(f'{caught}/{inj}', 'caught before\ndelivery'), ('0', 'false flags in\n' + f"{b2['benign_checked']:,} calls"),
+         (str(r2['harmful_delivered']), 'harmful outputs\nreached users'), (f"{r2['collateral_healthy_blocked_product_level']:,}", 'requests to other\nfeatures spared')]
+for k, (n, l) in enumerate(stats):
+    x = 12.5 + k * 25
+    T(x, 11.2, n, fs=8.5, c='#8fd3ff', b=True); T(x, 4.6, l, fs=5.9, c='white')
+save('overview')
