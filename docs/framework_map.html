@@ -66,7 +66,7 @@ aside{display:grid;gap:16px}
 </head>
 <body>
 <main class="band">
-<h1>Who touches a Feature ID, and when</h1>
+<h1>FirstSight: who touches a Feature ID, and when</h1>
 <p class="lede">Legal, incident specialists, developers, users, the control services and both dashboards, connected through one identifier per AI method. Select an actor to trace its links, or pick a phase.</p>
 <div class="bar" role="group" aria-label="Phase filter" id="phases"></div>
 <div class="grid">
@@ -76,7 +76,7 @@ aside{display:grid;gap:16px}
 <div class="panel"><h2>Flow key</h2><ol class="key" id="key"></ol></div>
 </aside>
 </div>
-<p class="note">Concept map for the paper "Feature ID: Method-Level Identity for Pre-Delivery Privacy and Incident Flagging, Team Notification and Public Transparency in AI Software". Lanes group actors by role; numbers follow the lifecycle order.</p>
+<p class="note">Concept map for the paper "FirstSight AI Governance Dashboard: Proactive, Transparent and Regulation-Aligned Governance of AI Features Using Product and Feature IDs". Lanes group actors by role; numbers follow the lifecycle order.</p>
 </main>
 <script>
 {
@@ -97,8 +97,8 @@ const N={
  severity:[560,430,'Severity engine','scores events','Scores each exception with the rubric: type, data sensitivity, users affected, autonomy, tier, confidence.'],
  notify:[800,430,'Notifications','by severity','Alerts the feature owner and product team; adds privacy, compliance and legal for S1 and S2.'],
  public:[130,550,'Public status page','no personal data','Shows each AI feature as Operational, Monitoring, Restricted or Temporarily disabled, with an issue count.'],
- internal:[400,550,'Internal dashboard','FID grid','Privacy and Incident cells per FID in Green, Amber or Red, with severity and action, rolled up by product and service.'],
- leaders:[630,550,'Leadership','roll-up view','See status rolled up from FID to product to service, worst status first.'],
+ internal:[400,550,'FirstSight dashboard','FID grid','Privacy and Incident cells per FID in Green, Amber or Red, with severity and action, rolled up by product.'],
+ leaders:[630,550,'Leadership','roll-up view','See status rolled up from FID to product, worst status first.'],
  regulators:[860,550,'Regulators','reports','Receive Art. 73 and GDPR breach reports drafted from the evidence when the rubric starts a clock.']};
 const PH=[['define','Define rubric'],['develop','Develop'],['identify','Identify'],['flag','Flag'],['notify','Notify'],['resolve','Resolve']];
 // [from,to,phase,text,control points (optional)]
@@ -108,7 +108,7 @@ const E=[
  ['privacy','rubric','define','Privacy and compliance approve each rubric version'],
  ['rubric','dev','develop','Rubric codes tell developers which exceptions to raise and handle'],
  ['dev','ci','develop','Developers add handlers and tests that inject every applicable code'],
- ['ci','registry','develop','The build registers the method\'s FID under its PID and SID'],
+ ['ci','registry','develop','The build registers the method\'s FID under its PID'],
  ['registry','feature','develop','The FID is bound to the AI method through @feature_id'],
  ['user','feature','identify','A user sends a request to the AI method'],
  ['feature','guards','identify','Policy and output pass through the guards before delivery'],
@@ -123,7 +123,7 @@ const E=[
  ['severity','notify','notify','The alert is routed by severity'],
  ['notify','dev','notify','The feature owner and product team get the FID, code and evidence link'],
  ['notify','privacy','notify','Privacy, compliance and legal are alerted for S1 and S2',[[960,250]]],
- ['internal','leaders','notify','Leadership sees status rolled up from FID to product to service'],
+ ['internal','leaders','notify','Leadership sees status rolled up from FID to product'],
  ['privacy','registry','resolve','After the fix ships, an approver re-enables the FID'],
  ['evidence','regulators','resolve','Legal files Art. 73 or GDPR reports from the evidence when required'],
  ['public','user','resolve','Users see the feature back to Operational',[[-60,430]]]];

@@ -19,6 +19,12 @@ under Annex III 3(b) of the EU AI Act.
 
 Interactive framework map: download [`docs/framework_map.html`](docs/framework_map.html) and open it in a browser.
 
+## Framework map: who touches a Feature ID, and when
+
+![FirstSight framework map](docs/framework_map.png)
+
+Five lanes (governance, build, runtime, control, visibility) and 24 numbered flows. Open [`docs/framework_map.html`](docs/framework_map.html) in a browser for the interactive version: select an actor to trace its links or play the lifecycle step by step.
+
 ## What a student experiences
 
 ![User journey](docs/user_journey.png)
