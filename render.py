@@ -24,36 +24,48 @@ def save(name):
     plt.savefig('docs/%s.png' % name, dpi=400, bbox_inches='tight', pad_inches=0.03); plt.close()
 
 # ------------------------------------------------ 1. internal dashboard (from snapshot)
+# Rows roll up Feature ID -> Product ID -> Service ID (worst status wins, Property 2).
 feats = snap['features']; grid = snap['grid']
-rows = sorted(feats.values(), key=lambda m: (m['sid'], m['pid'], m['fid']))
-fig = plt.figure(figsize=(CW, 4.1))
-ax = fig.add_axes([0, 0, 1, 0.94]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-cols = ['AIL', 'Priv.', 'Inc.', 'Sev.', 'Act.', 'All']
-lw = 0.5; cw = (1 - lw) / len(cols); rh = 1 / (len(rows) + 1.3)
-ax.add_patch(Rectangle((0, 1 - rh * 1.3), 1, rh * 1.3, fc='#263238'))
-ax.text(0.01, 1 - rh * 0.65, 'Feature ID', color='white', va='center', fontsize=7.5, weight='bold')
-for j, c in enumerate(cols):
-    ax.text(lw + cw * (j + .5), 1 - rh * 0.65, c, color='white', ha='center', va='center', fontsize=7, weight='bold')
-prev = None
-for i, m in enumerate(rows):
-    y = 1 - rh * 1.3 - rh * (i + 1)
-    if m['pid'] != prev:
-        ax.plot([0, 1], [y + rh, y + rh], color='#263238', lw=0.8); prev = m['pid']
+rank = {'G': 0, 'A': 1, 'R': 2}; srank = {'-': 0, 'S4': 1, 'S3': 2, 'S2': 3, 'S1': 4}; krank = {'-': 0, 'K0': 1, 'K1': 2, 'K2': 3}
+def fid_cells(m):
     g = grid.get(m['fid'], {'Privacy': 'G', 'Incident': 'G', 'max': '-', 'n': 0})
-    ax.add_patch(Rectangle((0, y), lw, rh, fc='#F5F5F5' if i % 2 else 'white', ec='none'))
-    ax.text(0.01, y + rh * .5, '-'.join(m['fid'].split('-')[2:]) + '  ' + m['public_name'], fontsize=6.5, va='center')
     act = 'K2' if not m['enabled'] else ('K1' if m['ail_effective'] != m['ail'] else ('K0' if 'A' in (g['Privacy'], g['Incident']) else '-'))
-    rank = {'G': 0, 'A': 1, 'R': 2}
     ov = max([g['Privacy'], g['Incident']] + (['R'] if not m['enabled'] else []), key=lambda k: rank[k])
-    ail = m['ail_effective']
-    cells = [(ail, '#BBDEFB'), (g['Privacy'], COL[g['Privacy']]), (g['Incident'], COL[g['Incident']]),
-             (g['max'], {'S1': R, 'S2': R, 'S3': A, 'S4': G, '-': G}[g['max']]),
-             (act, R if act in ('K1', 'K2') else A if act == 'K0' else G), (ov, COL[ov])]
-    for j, (t, c) in enumerate(cells):
+    return dict(ail=m['ail_effective'], p=g['Privacy'], i=g['Incident'], s=g['max'], k=act, o=ov)
+def roll(cs):
+    return dict(ail='', p=max((c['p'] for c in cs), key=rank.get), i=max((c['i'] for c in cs), key=rank.get),
+                s=max((c['s'] for c in cs), key=srank.get), k=max((c['k'] for c in cs), key=krank.get), o=max((c['o'] for c in cs), key=rank.get))
+fc = {f: fid_cells(m) for f, m in feats.items()}
+lines = []
+for sid in sorted({m['sid'] for m in feats.values()}):
+    sf = [m for m in feats.values() if m['sid'] == sid]
+    lines.append(('S', sid, roll([fc[m['fid']] for m in sf])))
+    for pid in sorted({m['pid'] for m in sf}):
+        pf = sorted([m for m in sf if m['pid'] == pid], key=lambda m: m['fid'])
+        lines.append(('P', pid, roll([fc[m['fid']] for m in pf])))
+        for m in pf:
+            lines.append(('F', 'FID-' + m['fid'].split('-')[-1] + '  ' + m['public_name'], fc[m['fid']]))
+fig = plt.figure(figsize=(CW, 0.185 * (len(lines) + 1.3) + 0.25))
+ax = fig.add_axes([0, 0, 1, 1 - 0.25 / fig.get_figheight()]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+cols = ['AIL', 'Priv.', 'Inc.', 'Sev.', 'Act.', 'All']
+lw = 0.46; cw = (1 - lw) / len(cols); rh = 1 / (len(lines) + 1.3)
+ax.add_patch(Rectangle((0, 1 - rh * 1.3), 1, rh * 1.3, fc='#263238'))
+ax.text(0.01, 1 - rh * 0.65, 'Service / Product / Feature ID', color='white', va='center', fontsize=6.8, weight='bold')
+for j, c in enumerate(cols):
+    ax.text(lw + cw * (j + .5), 1 - rh * 0.65, c, color='white', ha='center', va='center', fontsize=6.8, weight='bold')
+for i, (kind, label, c) in enumerate(lines):
+    y = 1 - rh * 1.3 - rh * (i + 1)
+    bg, tc, x0, wt = {'S': ('#546E7A', 'white', 0.01, 'bold'), 'P': ('#CFD8DC', '#263238', 0.03, 'bold'), 'F': ('white', 'black', 0.06, 'normal')}[kind]
+    ax.add_patch(Rectangle((0, y), lw, rh, fc=bg, ec='white', lw=0.5))
+    ax.text(x0, y + rh * .5, label, fontsize=6.5, va='center', color=tc, weight=wt)
+    sc = {'S1': R, 'S2': R, 'S3': A, 'S4': G, '-': G}[c['s']]
+    kc = R if c['k'] in ('K1', 'K2') else A if c['k'] == 'K0' else G
+    cells = [(c['ail'], '#BBDEFB'), (c['p'], COL[c['p']]), (c['i'], COL[c['i']]), (c['s'], sc), (c['k'], kc), (c['o'], COL[c['o']])]
+    for j, (t, col) in enumerate(cells):
         x = lw + cw * j
-        ax.add_patch(Rectangle((x, y), cw, rh, fc=c, ec='white', lw=0.8))
-        ax.text(x + cw / 2, y + rh / 2, t, ha='center', va='center', fontsize=7, weight='bold', color='black' if j == 0 else 'white')
-fig.text(0.0, 0.965, 'Internal FID dashboard at request 25,000', fontsize=8, weight='bold')
+        ax.add_patch(Rectangle((x, y), cw, rh, fc=col, ec='white', lw=0.8, alpha=1 if kind == 'F' else 0.85))
+        ax.text(x + cw / 2, y + rh / 2, t, ha='center', va='center', fontsize=6.8, weight='bold', color='black' if j == 0 else 'white')
+fig.text(0.0, 1 - 0.12 / fig.get_figheight(), 'AIGOps Health Dashboard (internal) at request 25,000', fontsize=8, weight='bold', va='center')
 save('internal_dashboard')
 
 # ------------------------------------------------ 2. public transparency page
@@ -112,7 +124,7 @@ for col, xs in ((left, 0.07), (right, 0.57)):
         yy = 0.575 - k * 0.12 + 0.05
         ar(ax, xs - 0.03, yy, xs, yy)
 ax.text(0.5, 0.215, 'Each AI method carries its FID; guards run before output is returned', ha='center', fontsize=6.6, style='italic', color='#263238')
-box(ax, 0.0, 0.02, 0.31, 0.15, 'Internal\ndashboard', '#E8F5E9', fs=7)
+box(ax, 0.0, 0.02, 0.31, 0.15, 'AIGOps health\ndashboard', '#E8F5E9', fs=7)
 box(ax, 0.345, 0.02, 0.31, 0.15, 'Team\nnotifications', '#FFF3E0', fs=7)
 box(ax, 0.69, 0.02, 0.31, 0.15, 'Public status\npage', '#E3F2FD', fs=7)
 save('concept')
@@ -224,7 +236,7 @@ def step(y, n, label, fc):
     ax.add_patch(Circle((4.6, y + 15.3), 3, color=INK)); T(4.6, y + 15.3, str(n), fs=7, c='white', b=True)
     T(9.5, y + 15.3, label, fs=7.2, b=True, ha='left')
 
-T(50, 153, 'Feature ID: one identity for every AI method', fs=8, b=True)
+T(50, 153, 'AIGOps Health Dashboard: Service, Product and Feature IDs', fs=8, b=True)
 Y = [129, 108, 87, 66, 45]
 # 1 Define
 step(Y[0], 1, 'Define the rubric', '#F3E5F5')
@@ -262,7 +274,7 @@ T(61.5, Y[3] + 2.0, 'other features keep running', fs=6.1, c=G, b=True, st='ital
 # 5 Notify and show
 step(Y[4], 5, 'Notify teams and show status', '#E8F5E9')
 bell(15, Y[4] + 9); T(15, Y[4] + 2.4, 'Teams notified', fs=6.3)
-grid_icon(46, Y[4] + 8.6); T(46, Y[4] + 2.4, 'Internal dashboard', fs=6.3)
+grid_icon(46, Y[4] + 8.6); T(46, Y[4] + 2.4, 'Health dashboard', fs=6.3)
 globe(78, Y[4] + 8.8); T(78, Y[4] + 2.4, 'Public status page', fs=6.3)
 # 6 Resolve
 rbox(0, 24, 100, 19.5, '#E0F2F1', r=2)

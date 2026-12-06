@@ -1,4 +1,4 @@
-# FIDGov: Feature ID governance for AI methods
+# FIDGov: AIGOps Health Dashboard with Service, Product and Feature IDs
 
 Prototype for the paper "Feature ID: Method-Level Identity for Pre-Delivery Privacy and Incident Flagging, Team Notification and Public Transparency in AI Software" (M. Gupta).
 
@@ -6,7 +6,7 @@ Repository: https://github.com/ManishXGupta/fidgov
 
 Every AI method in a program gets a **Feature ID (FID)**, grouped under a **Product ID (PID)** and a **Service ID (SID)**.
 A `@feature_id` decorator runs privacy and incident guards *before* the method's output is returned. A violation raises a
-rubric-coded exception that is scored automatically, shown on an internal dashboard, sent to the responsible teams,
+rubric-coded exception that is scored automatically, recorded against the FID with its severity and rubric version (EU AI Act Art. 12 and Art. 73 evidence), shown on the AIGOps Health Dashboard that rolls up from feature to product to service, sent to the responsible teams,
 reflected on a public status page, and can switch off only the affected feature.
 
 The running example is a **student learning app** with 12 AI methods (tutor chat, essay feedback, auto-grading, progress
