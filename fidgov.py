@@ -1,7 +1,7 @@
-"""FIDGov: Feature ID governance prototype.
+"""PF-Ledger: Product and Feature ID exception ledger (prototype package fidgov).
 
-Every AI method is registered with a Feature ID (FID) grouped under a Product ID (PID)
-and Service ID (SID). A decorator wraps each method with guards that run *before* the
+Every AI method is registered with a Feature ID (FID) grouped under a Product ID (PID).
+A decorator wraps each method with guards that run *before* the
 output is returned to the user. Violations raise rubric-coded exceptions that are scored,
 pushed to an internal dashboard, notified to teams, reflected on a public transparency
 dashboard, and can trip a per-feature circuit breaker.
@@ -13,8 +13,8 @@ class Registry:
     def __init__(self):
         self.features = {}   # fid -> meta
 
-    def register(self, fid, pid, sid, public_name, ail, tier, owner_team):
-        self.features[fid] = dict(fid=fid, pid=pid, sid=sid, public_name=public_name,
+    def register(self, fid, pid, public_name, ail, tier, owner_team):
+        self.features[fid] = dict(fid=fid, pid=pid, public_name=public_name,
                                   ail=ail, tier=tier, owner_team=owner_team,
                                   enabled=True, ail_effective=ail)
     def siblings(self, fid):
@@ -93,7 +93,7 @@ class Governance:
         meta = self.reg.features[fid]
         sev, sigma = severity(exc.code, meta, exc.data_sens, exc.users, exc.confidence)
         fam = RUBRIC['codes'][exc.code]['family']
-        ev = dict(fid=fid, pid=meta['pid'], sid=meta['sid'], code=exc.code, family=fam, sev=sev,
+        ev = dict(fid=fid, pid=meta['pid'], code=exc.code, family=fam, sev=sev,
                   sigma=round(sigma, 2), user_ref=user_ref, rubric=RUBRIC['version'], t_raise=t_raise)
         # 1) dashboard cell update (worst open severity)
         cell = self.grid[fid]

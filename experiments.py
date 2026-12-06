@@ -5,7 +5,7 @@ from fidgov import Registry, Governance, feature_id, FeatureException, severity,
 
 out = {}
 # ---------------------------------------------------------------- 1. guard overhead per call
-reg = Registry(); reg.register('FID-X', 'PID-X', 'SID-X', 'X', 'L2', 'limited', 't')
+reg = Registry(); reg.register('FID-X', 'PID-X', 'X', 'L2', 'limited', 't')
 gov = Governance(reg)
 user = dict(id='u1', email='user1@example.com', phone='555-100-1001', consents={'support'})
 directory = {f'user{i}@example.com' for i in range(500)} | {f'555-{100+i%900:03d}-{1000+i:04d}' for i in range(500)}
@@ -23,7 +23,7 @@ out['overhead_us'] = dict(plain=round(base, 3), wrapped=round(wr, 3), added=roun
 
 # ---------------------------------------------------------------- 2. handler throughput
 reg2 = Registry()
-for i in range(100): reg2.register(f'FID-{i}', f'PID-{i//10}', f'SID-{i//50}', f'F{i}', 'L2', 'limited', 't')
+for i in range(100): reg2.register(f'FID-{i}', f'PID-{i//10}', f'F{i}', 'L2', 'limited', 't')
 gov2 = Governance(reg2, enforce=False)
 codes = ['PRIV-PII-OUT', 'PRIV-CONSENT', 'INC-SAFE', 'INC-ERR']
 rng = random.Random(1)
@@ -37,8 +37,8 @@ out['throughput_events_per_s'] = int(len(evs) / dt)
 def run_breaker(k, n=50_000, seed=7, p_fault=0.004):
     RUBRIC['breaker']['s2_trip_count'] = k
     r = Registry()
-    r.register('FID-DOC', 'PID-LEND', 'SID-FIN', 'Document reader', 'L2', 'high', 't')
-    r.register('FID-QA', 'PID-LEND', 'SID-FIN', 'Applicant Q&A', 'L2', 'limited', 't')
+    r.register('FID-DOC', 'PID-LEND', 'Document reader', 'L2', 'high', 't')
+    r.register('FID-QA', 'PID-LEND', 'Applicant Q&A', 'L2', 'limited', 't')
     g = Governance(r)
     u = dict(id='u', email='u@example.com', phone='555-100-1000', consents={'credit'})
     rr = random.Random(seed)
@@ -60,7 +60,7 @@ RUBRIC['breaker']['s2_trip_count'] = 3
 # ---------------------------------------------------------------- 4. threshold sensitivity
 reg3 = Registry()
 combos = [(a, t) for a in ('L1', 'L2', 'L3', 'L4') for t in ('minimal', 'limited', 'high')]
-for i, (a, t) in enumerate(combos): reg3.register(f'F{i}', 'P', 'S', 'n', a, t, 'o')
+for i, (a, t) in enumerate(combos): reg3.register(f'F{i}', 'P', 'n', a, t, 'o')
 rng = random.Random(3)
 sample = []
 for _ in range(20_000):

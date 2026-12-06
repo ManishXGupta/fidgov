@@ -1,10 +1,10 @@
 {
  "overhead_us": {
-  "plain": 0.03,
-  "wrapped": 3.628,
-  "added": 3.598
+  "plain": 0.028,
+  "wrapped": 3.525,
+  "added": 3.497
  },
- "throughput_events_per_s": 419567,
+ "throughput_events_per_s": 429540,
  "breaker_sweep": [
   {
    "k": 1,

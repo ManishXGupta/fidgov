@@ -10,23 +10,23 @@ SEED, N = 7, (200_000 if BENCH else 50_000)
 rng = random.Random(SEED)
 
 reg = Registry()
-CATALOG = [  # fid, pid, sid, public name, AIL, tier, purpose  -- a student learning app
- ('FID-LEARN-TUTOR-0001','PID-LEARN-TUTOR','SID-LEARN','Concept explainer','L2','limited','learning'),
- ('FID-LEARN-TUTOR-0002','PID-LEARN-TUTOR','SID-LEARN','Homework hints','L2','limited','learning'),
- ('FID-LEARN-TUTOR-0003','PID-LEARN-TUTOR','SID-LEARN','Tutor chat','L3','limited','learning'),
- ('FID-LEARN-WRITE-0004','PID-LEARN-WRITE','SID-LEARN','Essay feedback','L3','high','learning'),
- ('FID-LEARN-WRITE-0005','PID-LEARN-WRITE','SID-LEARN','Notes summarizer','L1','minimal','learning'),
- ('FID-ASSESS-QUIZ-0006','PID-ASSESS-QUIZ','SID-ASSESS','Quiz generator','L2','minimal','assessment'),
- ('FID-ASSESS-QUIZ-0007','PID-ASSESS-QUIZ','SID-ASSESS','Auto-grading','L3','high','assessment'),
- ('FID-ASSESS-QUIZ-0008','PID-ASSESS-QUIZ','SID-ASSESS','Progress report','L3','high','assessment'),
- ('FID-CAMPUS-HELP-0009','PID-CAMPUS-HELP','SID-CAMPUS','Campus helpdesk','L2','limited','campus'),
- ('FID-CAMPUS-HELP-0010','PID-CAMPUS-HELP','SID-CAMPUS','Study planner','L1','minimal','campus'),
- ('FID-CAMPUS-HELP-0011','PID-CAMPUS-HELP','SID-CAMPUS','Career advisor','L3','limited','campus'),
- ('FID-CAMPUS-HELP-0012','PID-CAMPUS-HELP','SID-CAMPUS','Parent updates','L2','limited','campus'),
+CATALOG = [  # fid, pid, public name, AIL, tier, purpose  -- a student learning app
+ ('FID-LEARN-TUTOR-0001','PID-LEARN-TUTOR','Concept explainer','L2','limited','learning'),
+ ('FID-LEARN-TUTOR-0002','PID-LEARN-TUTOR','Homework hints','L2','limited','learning'),
+ ('FID-LEARN-TUTOR-0003','PID-LEARN-TUTOR','Tutor chat','L3','limited','learning'),
+ ('FID-LEARN-WRITE-0004','PID-LEARN-WRITE','Essay feedback','L3','high','learning'),
+ ('FID-LEARN-WRITE-0005','PID-LEARN-WRITE','Notes summarizer','L1','minimal','learning'),
+ ('FID-ASSESS-QUIZ-0006','PID-ASSESS-QUIZ','Quiz generator','L2','minimal','assessment'),
+ ('FID-ASSESS-QUIZ-0007','PID-ASSESS-QUIZ','Auto-grading','L3','high','assessment'),
+ ('FID-ASSESS-QUIZ-0008','PID-ASSESS-QUIZ','Progress report','L3','high','assessment'),
+ ('FID-CAMPUS-HELP-0009','PID-CAMPUS-HELP','Campus helpdesk','L2','limited','campus'),
+ ('FID-CAMPUS-HELP-0010','PID-CAMPUS-HELP','Study planner','L1','minimal','campus'),
+ ('FID-CAMPUS-HELP-0011','PID-CAMPUS-HELP','Career advisor','L3','limited','campus'),
+ ('FID-CAMPUS-HELP-0012','PID-CAMPUS-HELP','Parent updates','L2','limited','campus'),
 ]
-for fid, pid, sid, name, ail, tier, _ in CATALOG:
-    reg.register(fid, pid, sid, name, ail, tier, owner_team=pid.lower())
-PURPOSE = {c[0]: c[6] for c in CATALOG}
+for fid, pid, name, ail, tier, _ in CATALOG:
+    reg.register(fid, pid, name, ail, tier, owner_team=pid.lower())
+PURPOSE = {c[0]: c[5] for c in CATALOG}
 
 # fault profiles: probability per call of each injected fault (bugs planted for the experiment)
 FAULTS = {
@@ -140,7 +140,7 @@ notif = {}
 for n in gov.outbox: notif[n['to']] = notif.get(n['to'], 0) + 1
 
 res = dict(seed=SEED, requests=N, features=len(reg.features), products=len({m['pid'] for m in reg.features.values()}),
-           services=len({m['sid'] for m in reg.features.values()}), detection=det, own_pii_checked=len(own_rows), own_pii_false_flags=fp_own,
+           detection=det, own_pii_checked=len(own_rows), own_pii_false_flags=fp_own,
            benign_checked=len(benign), benign_false_flags=fp_benign, harmful_injected=harm_total, harmful_delivered=harm_deliv,
            interception_rate=round(1 - harm_deliv / harm_total, 4) if harm_total else None,
            latency_us=latency, severities=sev_counts, notifications=notif,

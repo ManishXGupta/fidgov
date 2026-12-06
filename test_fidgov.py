@@ -2,8 +2,8 @@ from fidgov import Registry, Governance, feature_id, DISABLED, FALLBACK
 
 def setup():
     reg = Registry()
-    reg.register('FID-A', 'PID-X', 'SID-S', 'Chat summaries', 'L2', 'limited', 'team-x')
-    reg.register('FID-B', 'PID-X', 'SID-S', 'Smart replies', 'L2', 'limited', 'team-x')
+    reg.register('FID-A', 'PID-X', 'Chat summaries', 'L2', 'limited', 'team-x')
+    reg.register('FID-B', 'PID-X', 'Smart replies', 'L2', 'limited', 'team-x')
     gov = Governance(reg)
     alice = dict(id='a', email='alice@example.com', phone='555-100-1000', consents={'support'})
     bob = dict(id='b', email='bob@example.com', phone='555-100-1001', consents={'support'})

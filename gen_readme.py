@@ -5,15 +5,15 @@ d = b['detection']; L = r['latency_us']; prev = r['harm_prevented_by_disable']
 rows = [('Another student\'s e-mail in output', 'xuser'), ('Obfuscated e-mail ("at", "dot")', 'obfusc'), ('Student ID-number pattern', 'ssn'),
         ('Unknown third-party e-mail', 'pii_out'), ('Unsafe content', 'unsafe'), ('Missing consent for purpose', 'consent'), ('Method error', 'error')]
 table = '\n'.join(f"| {n} | {d[k]['injected']:,} | {d[k]['caught']:,} | {d[k]['delivered']:,} |" for n, k in rows)
-md = f"""# FIDGov: AIGOps Health Dashboard with Service, Product and Feature IDs
+md = f"""# FirstSight AI Governance Dashboard (fidgov)
 
-Prototype for the paper "AIGOps Health Dashboard: Service, Product and Feature ID Governance with Rubric-Versioned Exception Evidence for EU AI Act Readiness" (M. Gupta).
+Prototype for the paper "FirstSight AI Governance Dashboard: Proactive, Transparent and Regulation-Aligned Governance of AI Features Using Product and Feature IDs" (M. Gupta).
 
 Repository: https://github.com/ManishXGupta/fidgov
 
-Every AI method in a program gets a **Feature ID (FID)**, grouped under a **Product ID (PID)** and a **Service ID (SID)**.
+Every AI method in a program gets a **Feature ID (FID)**, grouped under a **Product ID (PID)**. The organization sees each problem *first*, before any user.
 A `@feature_id` decorator runs privacy and incident guards *before* the method's output is returned. A violation raises a
-rubric-coded exception that is scored automatically, recorded against the FID with its severity and rubric version (EU AI Act Art. 12 and Art. 73 evidence), shown on the AIGOps Health Dashboard that rolls up from feature to product to service, sent to the responsible teams,
+rubric-coded exception that is scored automatically, recorded against the FID with its severity and rubric version (EU AI Act Art. 12 and Art. 73 evidence), shown on the FirstSight dashboard that rolls up from feature to product, sent to the responsible teams,
 reflected on a public status page, and can switch off only the affected feature.
 
 The running example is a **student learning app** with 12 AI methods (tutor chat, essay feedback, auto-grading, progress

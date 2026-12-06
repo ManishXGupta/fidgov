@@ -24,7 +24,7 @@ def save(name):
     plt.savefig('docs/%s.png' % name, dpi=400, bbox_inches='tight', pad_inches=0.03); plt.close()
 
 # ------------------------------------------------ 1. internal dashboard (from snapshot)
-# Rows roll up Feature ID -> Product ID -> Service ID (worst status wins, Property 2).
+# Rows roll up Feature ID -> Product ID (worst status wins, Property 2).
 feats = snap['features']; grid = snap['grid']
 rank = {'G': 0, 'A': 1, 'R': 2}; srank = {'-': 0, 'S4': 1, 'S3': 2, 'S2': 3, 'S1': 4}; krank = {'-': 0, 'K0': 1, 'K1': 2, 'K2': 3}
 def fid_cells(m):
@@ -37,20 +37,17 @@ def roll(cs):
                 s=max((c['s'] for c in cs), key=srank.get), k=max((c['k'] for c in cs), key=krank.get), o=max((c['o'] for c in cs), key=rank.get))
 fc = {f: fid_cells(m) for f, m in feats.items()}
 lines = []
-for sid in sorted({m['sid'] for m in feats.values()}):
-    sf = [m for m in feats.values() if m['sid'] == sid]
-    lines.append(('S', sid, roll([fc[m['fid']] for m in sf])))
-    for pid in sorted({m['pid'] for m in sf}):
-        pf = sorted([m for m in sf if m['pid'] == pid], key=lambda m: m['fid'])
-        lines.append(('P', pid, roll([fc[m['fid']] for m in pf])))
-        for m in pf:
-            lines.append(('F', 'FID-' + m['fid'].split('-')[-1] + '  ' + m['public_name'], fc[m['fid']]))
-fig = plt.figure(figsize=(CW, 0.185 * (len(lines) + 1.3) + 0.25))
+for pid in sorted({m['pid'] for m in feats.values()}):
+    pf = sorted([m for m in feats.values() if m['pid'] == pid], key=lambda m: m['fid'])
+    lines.append(('P', pid, roll([fc[m['fid']] for m in pf])))
+    for m in pf:
+        lines.append(('F', 'FID-' + m['fid'].split('-')[-1] + '  ' + m['public_name'], fc[m['fid']]))
+fig = plt.figure(figsize=(CW, 0.168 * (len(lines) + 1.3) + 0.25))
 ax = fig.add_axes([0, 0, 1, 1 - 0.25 / fig.get_figheight()]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
 cols = ['AIL', 'Priv.', 'Inc.', 'Sev.', 'Act.', 'All']
 lw = 0.46; cw = (1 - lw) / len(cols); rh = 1 / (len(lines) + 1.3)
 ax.add_patch(Rectangle((0, 1 - rh * 1.3), 1, rh * 1.3, fc='#263238'))
-ax.text(0.01, 1 - rh * 0.65, 'Service / Product / Feature ID', color='white', va='center', fontsize=6.8, weight='bold')
+ax.text(0.01, 1 - rh * 0.65, 'Product / Feature ID', color='white', va='center', fontsize=6.8, weight='bold')
 for j, c in enumerate(cols):
     ax.text(lw + cw * (j + .5), 1 - rh * 0.65, c, color='white', ha='center', va='center', fontsize=6.8, weight='bold')
 for i, (kind, label, c) in enumerate(lines):
@@ -65,12 +62,12 @@ for i, (kind, label, c) in enumerate(lines):
         x = lw + cw * j
         ax.add_patch(Rectangle((x, y), cw, rh, fc=col, ec='white', lw=0.8, alpha=1 if kind == 'F' else 0.85))
         ax.text(x + cw / 2, y + rh / 2, t, ha='center', va='center', fontsize=6.8, weight='bold', color='black' if j == 0 else 'white')
-fig.text(0.0, 1 - 0.12 / fig.get_figheight(), 'AIGOps Health Dashboard (internal) at request 25,000', fontsize=8, weight='bold', va='center')
+fig.text(0.0, 1 - 0.12 / fig.get_figheight(), 'FirstSight dashboard (internal) at request 25,000', fontsize=8, weight='bold', va='center')
 save('internal_dashboard')
 
 # ------------------------------------------------ 2. public transparency page
 pub = snap['public']
-fig = plt.figure(figsize=(CW, 3.0))
+fig = plt.figure(figsize=(CW, 2.45))
 ax = fig.add_axes([0, 0.06, 1, 0.84]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
 items = sorted(pub.items()); rh = 1 / (len(items) + 1)
 ax.add_patch(Rectangle((0, 1 - rh), 1, rh, fc='#ECEFF1'))
@@ -124,7 +121,7 @@ for col, xs in ((left, 0.07), (right, 0.57)):
         yy = 0.575 - k * 0.12 + 0.05
         ar(ax, xs - 0.03, yy, xs, yy)
 ax.text(0.5, 0.215, 'Each AI method carries its FID; guards run before output is returned', ha='center', fontsize=6.6, style='italic', color='#263238')
-box(ax, 0.0, 0.02, 0.31, 0.15, 'AIGOps health\ndashboard', '#E8F5E9', fs=7)
+box(ax, 0.0, 0.02, 0.31, 0.15, 'FirstSight\ndashboard', '#E8F5E9', fs=7)
 box(ax, 0.345, 0.02, 0.31, 0.15, 'Team\nnotifications', '#FFF3E0', fs=7)
 box(ax, 0.69, 0.02, 0.31, 0.15, 'Public status\npage', '#E3F2FD', fs=7)
 save('concept')
@@ -236,7 +233,7 @@ def step(y, n, label, fc):
     ax.add_patch(Circle((4.6, y + 15.3), 3, color=INK)); T(4.6, y + 15.3, str(n), fs=7, c='white', b=True)
     T(9.5, y + 15.3, label, fs=7.2, b=True, ha='left')
 
-T(50, 153, 'AIGOps Health Dashboard: Service, Product and Feature IDs', fs=8, b=True)
+T(50, 153, 'FirstSight AI Governance Dashboard', fs=8, b=True)
 Y = [129, 108, 87, 66, 45]
 # 1 Define
 step(Y[0], 1, 'Define the rubric', '#F3E5F5')
@@ -248,9 +245,7 @@ doc_icon(66, Y[0] + 8.4); T(82, Y[0] + 8.4, 'Versioned\nseverity rubric', fs=6.4
 # 2 Develop
 step(Y[1], 2, 'Develop: tag each AI method', '#E3F2FD')
 code_icon(14, Y[1] + 8.4); T(14, Y[1] + 2.4, 'Developers', fs=6.3)
-arr(19, Y[1] + 7, 26, Y[1] + 7)
-rbox(26.5, Y[1] + 4.4, 14, 5.2, INK, r=1); T(33.5, Y[1] + 7, 'SID', fs=6.6, c='white', b=True)
-arr(40.5, Y[1] + 7, 45, Y[1] + 7)
+arr(19, Y[1] + 7, 45, Y[1] + 7)
 rbox(45.5, Y[1] + 4.4, 14, 5.2, '#546E7A', r=1); T(52.5, Y[1] + 7, 'PID', fs=6.6, c='white', b=True)
 arr(59.5, Y[1] + 7, 64, Y[1] + 7)
 for k in range(3):
@@ -274,7 +269,7 @@ T(61.5, Y[3] + 2.0, 'other features keep running', fs=6.1, c=G, b=True, st='ital
 # 5 Notify and show
 step(Y[4], 5, 'Notify teams and show status', '#E8F5E9')
 bell(15, Y[4] + 9); T(15, Y[4] + 2.4, 'Teams notified', fs=6.3)
-grid_icon(46, Y[4] + 8.6); T(46, Y[4] + 2.4, 'Health dashboard', fs=6.3)
+grid_icon(46, Y[4] + 8.6); T(46, Y[4] + 2.4, 'FirstSight dashboard', fs=6.3)
 globe(78, Y[4] + 8.8); T(78, Y[4] + 2.4, 'Public status page', fs=6.3)
 # 6 Resolve
 rbox(0, 24, 100, 19.5, '#E0F2F1', r=2)

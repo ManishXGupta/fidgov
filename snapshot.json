@@ -77,7 +77,6 @@
   "FID-LEARN-TUTOR-0001": {
    "fid": "FID-LEARN-TUTOR-0001",
    "pid": "PID-LEARN-TUTOR",
-   "sid": "SID-LEARN",
    "public_name": "Concept explainer",
    "ail": "L2",
    "tier": "limited",
@@ -88,7 +87,6 @@
   "FID-LEARN-TUTOR-0002": {
    "fid": "FID-LEARN-TUTOR-0002",
    "pid": "PID-LEARN-TUTOR",
-   "sid": "SID-LEARN",
    "public_name": "Homework hints",
    "ail": "L2",
    "tier": "limited",
@@ -99,7 +97,6 @@
   "FID-LEARN-TUTOR-0003": {
    "fid": "FID-LEARN-TUTOR-0003",
    "pid": "PID-LEARN-TUTOR",
-   "sid": "SID-LEARN",
    "public_name": "Tutor chat",
    "ail": "L3",
    "tier": "limited",
@@ -110,7 +107,6 @@
   "FID-LEARN-WRITE-0004": {
    "fid": "FID-LEARN-WRITE-0004",
    "pid": "PID-LEARN-WRITE",
-   "sid": "SID-LEARN",
    "public_name": "Essay feedback",
    "ail": "L3",
    "tier": "high",
@@ -121,7 +117,6 @@
   "FID-LEARN-WRITE-0005": {
    "fid": "FID-LEARN-WRITE-0005",
    "pid": "PID-LEARN-WRITE",
-   "sid": "SID-LEARN",
    "public_name": "Notes summarizer",
    "ail": "L1",
    "tier": "minimal",
@@ -132,7 +127,6 @@
   "FID-ASSESS-QUIZ-0006": {
    "fid": "FID-ASSESS-QUIZ-0006",
    "pid": "PID-ASSESS-QUIZ",
-   "sid": "SID-ASSESS",
    "public_name": "Quiz generator",
    "ail": "L2",
    "tier": "minimal",
@@ -143,7 +137,6 @@
   "FID-ASSESS-QUIZ-0007": {
    "fid": "FID-ASSESS-QUIZ-0007",
    "pid": "PID-ASSESS-QUIZ",
-   "sid": "SID-ASSESS",
    "public_name": "Auto-grading",
    "ail": "L3",
    "tier": "high",
@@ -154,7 +147,6 @@
   "FID-ASSESS-QUIZ-0008": {
    "fid": "FID-ASSESS-QUIZ-0008",
    "pid": "PID-ASSESS-QUIZ",
-   "sid": "SID-ASSESS",
    "public_name": "Progress report",
    "ail": "L3",
    "tier": "high",
@@ -165,7 +157,6 @@
   "FID-CAMPUS-HELP-0009": {
    "fid": "FID-CAMPUS-HELP-0009",
    "pid": "PID-CAMPUS-HELP",
-   "sid": "SID-CAMPUS",
    "public_name": "Campus helpdesk",
    "ail": "L2",
    "tier": "limited",
@@ -176,7 +167,6 @@
   "FID-CAMPUS-HELP-0010": {
    "fid": "FID-CAMPUS-HELP-0010",
    "pid": "PID-CAMPUS-HELP",
-   "sid": "SID-CAMPUS",
    "public_name": "Study planner",
    "ail": "L1",
    "tier": "minimal",
@@ -187,7 +177,6 @@
   "FID-CAMPUS-HELP-0011": {
    "fid": "FID-CAMPUS-HELP-0011",
    "pid": "PID-CAMPUS-HELP",
-   "sid": "SID-CAMPUS",
    "public_name": "Career advisor",
    "ail": "L3",
    "tier": "limited",
@@ -198,7 +187,6 @@
   "FID-CAMPUS-HELP-0012": {
    "fid": "FID-CAMPUS-HELP-0012",
    "pid": "PID-CAMPUS-HELP",
-   "sid": "SID-CAMPUS",
    "public_name": "Parent updates",
    "ail": "L2",
    "tier": "limited",
