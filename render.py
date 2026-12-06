@@ -289,3 +289,25 @@ for k, (n, l) in enumerate(stats):
     x = 12.5 + k * 25
     T(x, 11.2, n, fs=8.5, c='#8fd3ff', b=True); T(x, 4.6, l, fs=5.9, c='white')
 save('overview')
+
+# ------------------------------------------------ 9. public incident data (motivation)
+# Sources: AI Incident Database counts via Stanford AI Index 2026; deployment stage via MIT AI Incident Tracker.
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(CW, 1.75), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.55))
+yrs, cnt = ['2023', '2024', '2025'], [149, 233, 362]
+bars = a1.bar(yrs, cnt, color=['#90A4AE', '#607D8B', '#C62828'], width=0.62)
+for b_, v in zip(bars, cnt):
+    a1.text(b_.get_x() + b_.get_width() / 2, v + 8, str(v), ha='center', fontsize=6.8, weight='bold')
+a1.text(-0.35, 395, '2025: +55% vs 2024', fontsize=6.5, color='#C62828', weight='bold', ha='left')
+a1.set_ylim(0, 430); a1.set_title('(a) Reported AI incidents\nper year (AIID)', fontsize=7.2, weight='bold')
+a1.tick_params(labelsize=6.5); a1.spines[['top', 'right']].set_visible(False)
+stage = [('Found after\ndeployment', 98, '#C62828'), ('Found before\ndeployment', 2, '#2E7D32')]
+for i, (lab_, v, c) in enumerate(stage):
+    a2.barh(i, v, color=c, height=0.55)
+    a2.text(v + 2 if v < 50 else v - 3, i, f'{v}%', va='center', ha='left' if v < 50 else 'right',
+            fontsize=7, weight='bold', color='black' if v < 50 else 'white')
+a2.set_yticks([0, 1]); a2.set_yticklabels([s[0] for s in stage], fontsize=6.5)
+a2.set_xlim(0, 100); a2.invert_yaxis(); a2.tick_params(axis='x', labelsize=6.3)
+a2.set_title('(b) When reported\nincidents surfaced', fontsize=7.2, weight='bold')
+a2.spines[['top', 'right']].set_visible(False)
+save('incidents')
+print('incidents rendered')

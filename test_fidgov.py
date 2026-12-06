@@ -44,3 +44,34 @@ def test_public_status_has_no_personal_data_and_resolution_restores():
     gov.resolve('FID-A', 'retrieval scope bug', '1.0.1', 'privacy-lead')
     assert reg.features['FID-A']['enabled'] and gov.public_status()['Chat summaries']['status'] == 'Operational'
     assert any(n['code'] == 'RESOLVED' for n in gov.outbox)
+
+def test_evidence_chain_detects_tampering():
+    from fidgov import verify_chain
+    reg, gov, alice, bob, d = setup()
+    feature_id('FID-A', gov, 'support')(lambda u: 'Contact bob@example.com')(alice, d)
+    feature_id('FID-B', gov, 'support')(lambda u: 'Plan: attack plan')(alice, d)
+    assert len(gov.events) == 2 and verify_chain(gov.events) == -1
+    gov.events[0]['sev'] = 'S4'                     # an edited record breaks the chain
+    assert verify_chain(gov.events) == 0
+
+def test_rubric_file_round_trip_and_validation(tmp_path):
+    import json, fidgov, adapters
+    p = tmp_path / 'rubric.json'
+    adapters.save_rubric(p)
+    h = adapters.load_rubric(p)
+    assert h == fidgov.rubric_hash()
+    bad = json.loads(p.read_text()); bad['thresholds']['S2'] = 50
+    p.write_text(json.dumps(bad))
+    try:
+        adapters.load_rubric(p); assert False
+    except ValueError:
+        pass
+
+def test_adapters_export_otel_and_openfeature():
+    import adapters
+    reg, gov, alice, bob, d = setup()
+    _, ev = feature_id('FID-A', gov, 'support')(lambda u: 'Contact bob@example.com')(alice, d)
+    attrs = adapters.to_otel(ev)
+    assert attrs['firstsight.feature.id'] == 'FID-A' and 'bob@example.com' not in str(attrs)
+    flags = adapters.to_openfeature(reg)['flags']
+    assert flags['FID-A']['defaultVariant'] == 'off' and flags['FID-B']['defaultVariant'] == 'on'

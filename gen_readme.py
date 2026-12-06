@@ -49,7 +49,8 @@ Interactive framework map: download [`docs/framework_map.html`](docs/framework_m
 git clone https://github.com/ManishXGupta/fidgov.git
 cd fidgov
 pip install -r requirements.txt
-python -m pytest -q            # 4 tests
+python -m pytest -q            # 7 tests
+python adapters.py             # writes integrations/: rubric.json, evidence schema, OpenFeature flags
 python simulate.py bench       # detector benchmark, {b['requests']:,} requests, enforcement off
 python simulate.py run         # governed run, {r['requests']:,} requests, breaker on, resolution at 25,000
 python experiments.py          # overhead, throughput, breaker and threshold sensitivity
@@ -62,6 +63,16 @@ python gen_readme.py           # refresh this README from the results
 def tutor_chat(student, question):
     return model.generate(prompt(question))
 ```
+
+## Adopting it in an existing stack
+
+| Need | What the prototype provides | Plugs into |
+|---|---|---|
+| Legal and incident specialists change rules without a release | `integrations/rubric.json`, validated by `adapters.load_rubric()` | Any config or GitOps review flow |
+| Auditable evidence (EU AI Act Art. 12 logging, Art. 73 reports) | Every exception is a hash-chained record with FID, PID, code, severity, rubric version and rubric hash; `verify_chain()` finds any edited record | Log store, SIEM, data lake |
+| One telemetry pipeline | `adapters.to_otel()` maps a record to OpenTelemetry-compatible attributes (`firstsight.*`) | OpenTelemetry Collector, observability back ends |
+| Enforce K1/K2 with the flag system you already run | `adapters.to_openfeature()` writes per-feature state in flagd JSON | OpenFeature providers (flagd and others) |
+| Integrators and auditors know the record format | `integrations/evidence_record.schema.json` (JSON Schema 2020-12) | Data contracts, audit tools |
 
 ## Results (seed {r['seed']}, synthetic students and injected faults)
 
@@ -78,7 +89,7 @@ Governed run ({r['requests']:,} requests): {r['harmful_injected']} harmful outpu
 including {prev.get('obfusc', 0)} obfuscated leaks the detectors cannot see. Feature-level disablement blocked {r['blocked_requests_fid_level']:,} requests;
 product-level disablement would have blocked {r['blocked_requests_product_level']:,}, of which {r['collateral_healthy_blocked_product_level']:,} were to unaffected features.
 
-Overhead and throughput: the guard adds {round(x['overhead_us']['added'], 1)} µs per call; the handler processes about {round(x['throughput_events_per_s'], -4):,} events per second on one core.
+Overhead and throughput: the guard adds {round(x['overhead_us']['added'], 1)} µs per call; the handler processes about {round(x['throughput_events_per_s'], -4):,} events per second on one core, including hash-chaining every record; verifying a chain of {x['chain']['records']:,} records takes {x['chain']['verify_s']} s and pinpoints an edited record.
 In-process latency from exception to dashboard update: median {L['dashboard']['median']} µs; to disable {L['disabled']['median']} µs (lower bounds; a distributed deployment adds network delay).
 
 ![Results](docs/results.png)

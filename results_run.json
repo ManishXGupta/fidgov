@@ -51,24 +51,24 @@
   "dashboard": {
    "n": 511,
    "median": 2.5,
-   "p95": 3.8,
-   "max": 35.2
+   "p95": 3.7,
+   "max": 22.2
   },
   "notified": {
    "n": 511,
-   "median": 3.2,
-   "p95": 4.9,
-   "max": 35.7
+   "median": 3.1,
+   "p95": 4.5,
+   "max": 22.9
   },
   "public": {
    "n": 511,
-   "median": 3.7,
-   "p95": 5.6,
-   "max": 36.7
+   "median": 3.6,
+   "p95": 5.0,
+   "max": 23.4
   },
   "disabled": {
    "n": 2,
-   "median": 5.0,
+   "median": 5.2,
    "p95": 5.3,
    "max": 5.3
   }
@@ -113,7 +113,7 @@
    "fixed_version": "next",
    "approver": "privacy-lead",
    "closed": 4,
-   "t": 78.883835991
+   "t": 55.820848672
   },
   {
    "fid": "FID-LEARN-WRITE-0004",
@@ -121,7 +121,7 @@
    "fixed_version": "next",
    "approver": "privacy-lead",
    "closed": 34,
-   "t": 78.883843293
+   "t": 55.820855241
   },
   {
    "fid": "FID-ASSESS-QUIZ-0007",
@@ -129,7 +129,7 @@
    "fixed_version": "next",
    "approver": "privacy-lead",
    "closed": 2,
-   "t": 78.883847554
+   "t": 55.82086017
   }
  ],
  "rubric": "2026.12-r1"

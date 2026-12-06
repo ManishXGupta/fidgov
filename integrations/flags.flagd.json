@@ -1,0 +1,112 @@
+{
+  "flags": {
+    "FID-LEARN-TUTOR-0001": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    },
+    "FID-LEARN-TUTOR-0002": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    },
+    "FID-LEARN-TUTOR-0003": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "off"
+    },
+    "FID-LEARN-WRITE-0004": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "approval"
+    },
+    "FID-LEARN-WRITE-0005": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    },
+    "FID-ASSESS-QUIZ-0006": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    },
+    "FID-ASSESS-QUIZ-0007": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "off"
+    },
+    "FID-ASSESS-QUIZ-0008": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    },
+    "FID-CAMPUS-HELP-0009": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    },
+    "FID-CAMPUS-HELP-0010": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    },
+    "FID-CAMPUS-HELP-0011": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    },
+    "FID-CAMPUS-HELP-0012": {
+      "state": "ENABLED",
+      "variants": {
+        "on": "on",
+        "approval": "approval",
+        "off": "off"
+      },
+      "defaultVariant": "on"
+    }
+  }
+}

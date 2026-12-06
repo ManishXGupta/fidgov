@@ -1,10 +1,16 @@
 {
  "overhead_us": {
   "plain": 0.028,
-  "wrapped": 3.525,
-  "added": 3.497
+  "wrapped": 3.511,
+  "added": 3.483
  },
- "throughput_events_per_s": 429540,
+ "throughput_events_per_s": 131284,
+ "chain": {
+  "records": 200000,
+  "verify_s": 0.85,
+  "intact": true,
+  "tamper_detected_at": 100000
+ },
  "breaker_sweep": [
   {
    "k": 1,

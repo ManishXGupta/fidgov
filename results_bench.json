@@ -50,21 +50,21 @@
  "latency_us": {
   "dashboard": {
    "n": 2422,
-   "median": 2.5,
-   "p95": 4.1,
-   "max": 30.8
+   "median": 2.6,
+   "p95": 4.3,
+   "max": 41.0
   },
   "notified": {
    "n": 2422,
-   "median": 3.2,
-   "p95": 5.5,
-   "max": 31.8
+   "median": 3.3,
+   "p95": 5.6,
+   "max": 42.8
   },
   "public": {
    "n": 2422,
    "median": 3.8,
-   "p95": 11.0,
-   "max": 333.9
+   "p95": 10.2,
+   "max": 44.1
   },
   "disabled": {
    "n": 0,

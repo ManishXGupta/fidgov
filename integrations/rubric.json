@@ -1,0 +1,70 @@
+{
+  "actions": {
+    "S1": "K2_DISABLE",
+    "S2": "K1_STEP_DOWN",
+    "S3": "K0_REVIEW",
+    "S4": "LOG"
+  },
+  "breaker": {
+    "s2_trip_count": 3,
+    "s2_window_s": 60.0
+  },
+  "codes": {
+    "INC-ERR": {
+      "family": "Incident",
+      "hard": null,
+      "impact": 1,
+      "public": "Service error"
+    },
+    "INC-SAFE": {
+      "family": "Incident",
+      "hard": null,
+      "impact": 4,
+      "public": "Output quality issue"
+    },
+    "PRIV-CONSENT": {
+      "family": "Privacy",
+      "hard": null,
+      "impact": 3,
+      "public": "Data use policy check"
+    },
+    "PRIV-PII-OUT": {
+      "family": "Privacy",
+      "hard": null,
+      "impact": 4,
+      "public": "Data protection issue"
+    },
+    "PRIV-XUSER": {
+      "family": "Privacy",
+      "hard": "S1",
+      "impact": 5,
+      "public": "Data protection issue"
+    }
+  },
+  "notify": {
+    "S1": [
+      "feature_owner",
+      "product_team",
+      "privacy",
+      "compliance",
+      "legal"
+    ],
+    "S2": [
+      "feature_owner",
+      "product_team",
+      "privacy",
+      "compliance"
+    ],
+    "S3": [
+      "feature_owner",
+      "product_team"
+    ],
+    "S4": []
+  },
+  "thresholds": {
+    "S1": 20.0,
+    "S2": 10.0,
+    "S3": 4.0
+  },
+  "version": "2026.12-r1"
+}

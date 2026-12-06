@@ -1,4 +1,4 @@
-"""PF-Ledger: Product and Feature ID exception ledger (prototype package fidgov).
+"""FirstSight AI Governance Dashboard: prototype library (fidgov).
 
 Every AI method is registered with a Feature ID (FID) grouped under a Product ID (PID).
 A decorator wraps each method with guards that run *before* the
@@ -6,7 +6,7 @@ output is returned to the user. Violations raise rubric-coded exceptions that ar
 pushed to an internal dashboard, notified to teams, reflected on a public transparency
 dashboard, and can trip a per-feature circuit breaker.
 """
-import math, re, time, hashlib, collections
+import math, re, time, hashlib, collections, json
 
 # ---------------------------------------------------------------- registry
 class Registry:
@@ -38,6 +38,25 @@ RUBRIC = {
     },
     'breaker': {'s2_window_s': 60.0, 's2_trip_count': 3},
 }
+_RH = {}
+def rubric_hash(rubric=None):
+    """Content hash of the rubric, stored with each event so a decision can be tied to the exact rules."""
+    r = rubric or RUBRIC
+    key = (r['version'], id(r))
+    if key not in _RH:
+        _RH.clear(); _RH[key] = hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest()[:16]
+    return _RH[key]
+
+def verify_chain(events):
+    """Recompute every hash; returns the index of the first tampered record, or -1 if intact."""
+    prev = '0' * 64
+    for i, ev in enumerate(events):
+        body = json.dumps({k: v for k, v in ev.items() if not k.startswith('t_') and k != 'hash'}, sort_keys=True)
+        if ev.get('prev_hash') != prev or hashlib.sha256(body.encode()).hexdigest() != ev.get('hash'):
+            return i
+        prev = ev['hash']
+    return -1
+
 AIL_W = {'L0': 1.0, 'L1': 1.0, 'L2': 1.2, 'L3': 1.5, 'L4': 2.0}
 TIER_W = {'minimal': 1.0, 'limited': 1.25, 'high': 1.5}
 
@@ -88,6 +107,14 @@ class Governance:
         self.grid = collections.defaultdict(lambda: {'Privacy': 'G', 'Incident': 'G', 'open': []})
         self.s2_times = collections.defaultdict(list)
         self.audit = []
+        self.last_hash = '0' * 64   # head of the tamper-evident evidence chain
+
+    def _seal(self, ev):
+        """Append-only evidence: each record carries the previous record's hash."""
+        ev['prev_hash'] = self.last_hash
+        body = json.dumps({k: v for k, v in ev.items() if not k.startswith('t_') and k != 'hash'}, sort_keys=True)
+        ev['hash'] = hashlib.sha256(body.encode()).hexdigest()
+        self.last_hash = ev['hash']
 
     def handle(self, exc, fid, user_ref, t_raise):
         meta = self.reg.features[fid]
@@ -128,6 +155,8 @@ class Governance:
             self.public_log.append(dict(feature=meta['public_name'], category=RUBRIC['codes'][exc.code]['public'],
                                         status='Temporarily disabled' if not meta['enabled'] else 'Restricted (human review)'))
         ev['t_public'] = self.clock()
+        ev['rubric_hash'] = rubric_hash()
+        self._seal(ev)
         self.events.append(ev)
         return ev
 

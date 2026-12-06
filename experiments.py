@@ -32,6 +32,11 @@ t = time.perf_counter()
 for e, f in evs: gov2.handle(e, f, 'u', time.perf_counter())
 dt = time.perf_counter() - t
 out['throughput_events_per_s'] = int(len(evs) / dt)
+# evidence chain: verification time and tamper detection over all 200,000 records
+t = time.perf_counter(); intact = fidgov.verify_chain(gov2.events); dtv = time.perf_counter() - t
+gov2.events[100_000]['sev'] = 'S4'
+out['chain'] = dict(records=len(gov2.events), verify_s=round(dtv, 2), intact=intact == -1,
+                    tamper_detected_at=fidgov.verify_chain(gov2.events))
 
 # ---------------------------------------------------------------- 3. breaker sweep (S2 trip count k)
 def run_breaker(k, n=50_000, seed=7, p_fault=0.004):

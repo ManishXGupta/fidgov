@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FirstSight evidence record",
+  "type": "object",
+  "required": [
+    "fid",
+    "pid",
+    "code",
+    "family",
+    "sev",
+    "sigma",
+    "action",
+    "rubric",
+    "rubric_hash",
+    "user_ref",
+    "prev_hash",
+    "hash"
+  ],
+  "properties": {
+    "fid": {
+      "type": "string",
+      "description": "Feature ID of the AI method"
+    },
+    "pid": {
+      "type": "string",
+      "description": "Product ID"
+    },
+    "code": {
+      "type": "string",
+      "description": "Rubric exception code, e.g. PRIV-XUSER"
+    },
+    "family": {
+      "enum": [
+        "Privacy",
+        "Incident"
+      ]
+    },
+    "sev": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    "sigma": {
+      "type": "number",
+      "description": "Severity score"
+    },
+    "action": {
+      "enum": [
+        "LOG",
+        "K0_REVIEW",
+        "K1_STEP_DOWN",
+        "K2_DISABLE",
+        "OBSERVE"
+      ]
+    },
+    "rubric": {
+      "type": "string",
+      "description": "Rubric version applied"
+    },
+    "rubric_hash": {
+      "type": "string",
+      "description": "Content hash of the rubric applied"
+    },
+    "user_ref": {
+      "type": "string",
+      "description": "Salted pseudonymous user reference"
+    },
+    "prev_hash": {
+      "type": "string",
+      "description": "Hash of the previous record (chain)"
+    },
+    "hash": {
+      "type": "string",
+      "description": "SHA-256 of this record"
+    }
+  }
+}
