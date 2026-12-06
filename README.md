@@ -1,6 +1,6 @@
 # FIDGov: AIGOps Health Dashboard with Service, Product and Feature IDs
 
-Prototype for the paper "Feature ID: Method-Level Identity for Pre-Delivery Privacy and Incident Flagging, Team Notification and Public Transparency in AI Software" (M. Gupta).
+Prototype for the paper "AIGOps Health Dashboard: Service, Product and Feature ID Governance with Rubric-Versioned Exception Evidence for EU AI Act Readiness" (M. Gupta).
 
 Repository: https://github.com/ManishXGupta/fidgov
 
