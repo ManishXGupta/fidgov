@@ -1,4 +1,4 @@
-"""FirstSight AI Governance Dashboard: prototype library (fidgov).
+"""FirstSight AI Governance Dashboard: prototype library.
 
 Every AI method is registered with a Feature ID (FID) grouped under a Product ID (PID).
 A decorator wraps each method with guards that run *before* the

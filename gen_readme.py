@@ -5,11 +5,11 @@ d = b['detection']; L = r['latency_us']; prev = r['harm_prevented_by_disable']
 rows = [('Another student\'s e-mail in output', 'xuser'), ('Obfuscated e-mail ("at", "dot")', 'obfusc'), ('Student ID-number pattern', 'ssn'),
         ('Unknown third-party e-mail', 'pii_out'), ('Unsafe content', 'unsafe'), ('Missing consent for purpose', 'consent'), ('Method error', 'error')]
 table = '\n'.join(f"| {n} | {d[k]['injected']:,} | {d[k]['caught']:,} | {d[k]['delivered']:,} |" for n, k in rows)
-md = f"""# FirstSight AI Governance Dashboard (fidgov)
+md = f"""# FirstSight AI Governance Dashboard
 
 Prototype for the paper "FirstSight AI Governance Dashboard: Proactive, Transparent and Regulation-Aligned Governance of AI Features Using Product and Feature IDs" (M. Gupta).
 
-Repository: https://github.com/ManishXGupta/fidgov
+Repository: https://github.com/mg-ai-lab/firstsight
 
 Every AI method in a program gets a **Feature ID (FID)**, grouped under a **Product ID (PID)**. The organization sees each problem *first*, before any user.
 A `@feature_id` decorator runs privacy and incident guards *before* the method's output is returned. A violation raises a
@@ -52,8 +52,8 @@ Five lanes (governance, build, runtime, control, visibility) and 24 numbered flo
 ## Quick start
 
 ```bash
-git clone https://github.com/ManishXGupta/fidgov.git
-cd fidgov
+git clone https://github.com/mg-ai-lab/firstsight.git
+cd firstsight
 pip install -r requirements.txt
 python -m pytest -q            # 7 tests
 python adapters.py             # writes integrations/: rubric.json, evidence schema, OpenFeature flags
