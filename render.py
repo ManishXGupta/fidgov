@@ -88,7 +88,7 @@ fig.text(0.0, 0.0, '*Significant (S1 or S2) issues in the reporting period', fon
 save('public_status')
 
 # ------------------------------------------------ 3. results chart
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(CW, 2.4), gridspec_kw={'wspace': 0.6})
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(CW, 1.95), gridspec_kw={'wspace': 0.6})
 vals = [bench['harmful_injected'], bench['harmful_delivered'], run['harmful_delivered']]
 a1.bar(range(3), vals, color=[R, A, G], width=0.62)
 for i, v in enumerate(vals): a1.text(i, v + max(vals) * .03, str(v), ha='center', fontsize=7)
@@ -291,7 +291,8 @@ for k, (n, l) in enumerate(stats):
 save('overview')
 
 # ------------------------------------------------ 9. public incident data (motivation)
-# Sources: AI Incident Database counts via Stanford AI Index 2026; deployment stage via MIT AI Incident Tracker.
+# Sources: AIID counts 2024-2025 from Stanford AI Index 2026; 2023 = 233 / 1.564 from the 56.4% rise in AI Index 2025;
+# deployment stage via MIT AI Incident Tracker.
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(CW, 1.75), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.55))
 yrs, cnt = ['2023', '2024', '2025'], [149, 233, 362]
 bars = a1.bar(yrs, cnt, color=['#90A4AE', '#607D8B', '#C62828'], width=0.62)
