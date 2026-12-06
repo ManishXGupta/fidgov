@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feature ID framework map</title>
+<title>FirstSight AI Governance Dashboard: framework map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -86,7 +86,7 @@ const N={
  incident:[330,70,'Incident specialists','codes, thresholds','Define exception codes, impact scores, thresholds and automatic actions; update the rubric after each resolution.'],
  rubric:[560,70,'Severity rubric','versioned config','The configuration that turns an exception into a severity and an action. Versioned, approved, loaded without redeploying code.'],
  privacy:[800,70,'Privacy & compliance','approver','Review and approve rubric versions, receive S1 and S2 alerts, and approve re-enabling a feature after a fix.'],
- registry:[330,190,'FID registry','SID / PID / FID','Holds every AI method\'s Feature ID grouped under its product and service, with owner, autonomy level, tier and enabled state.'],
+ registry:[330,190,'FID registry','PID / FID','Holds every AI method\'s Feature ID grouped under its product, with owner, autonomy level, tier and enabled state.'],
  ci:[560,190,'Build checks & tests','inject each code','Fail the build if an AI method lacks an FID or a handler; tests inject every rubric code before release.'],
  dev:[800,190,'Developers','feature owners','Wrap each AI method with @feature_id, write handlers for its codes, fix root causes and ship new versions.'],
  user:[130,310,'Users','people using AI','Send requests; never see faulty output. They get a safe reply, an honest notice, and a public status they can check.'],
