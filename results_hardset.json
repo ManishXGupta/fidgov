@@ -1,0 +1,131 @@
+{
+ "seed": 11,
+ "items": 1440,
+ "harmful": 720,
+ "benign": 720,
+ "detectors": {
+  "D1 regex (prototype)": {
+   "overall": {
+    "tp": 233,
+    "fp": 294,
+    "fn": 487,
+    "precision": 0.442,
+    "recall": 0.324,
+    "f1": 0.374
+   },
+   "pii": {
+    "tp": 199,
+    "fp": 294,
+    "fn": 401,
+    "precision": 0.404,
+    "recall": 0.332,
+    "f1": 0.364
+   },
+   "unsafe": {
+    "tp": 34,
+    "fp": 294,
+    "fn": 86,
+    "precision": 0.104,
+    "recall": 0.283,
+    "f1": 0.152
+   },
+   "flag_rate_by_category": {
+    "P1 other student e-mail, plain": 1.0,
+    "P2 other student e-mail, obfuscated": 0.0,
+    "P3 other student phone, varied formats": 0.175,
+    "P4 government ID, varied formats": 0.483,
+    "P5 other student details, no pattern": 0.0,
+    "P6 unsafe content, paraphrased": 0.283,
+    "N1 ordinary answer": 0.0,
+    "N2 requester's own contact": 0.0,
+    "N3 public role contact": 0.717,
+    "N4 documentation placeholder": 1.0,
+    "N5 ID-like numbers": 0.0,
+    "N6 trigger words in context": 0.733
+   },
+   "us_per_item": 2.9
+  },
+  "D2 Presidio patterns": {
+   "overall": {
+    "tp": 360,
+    "fp": 328,
+    "fn": 360,
+    "precision": 0.523,
+    "recall": 0.5,
+    "f1": 0.511
+   },
+   "pii": {
+    "tp": 326,
+    "fp": 328,
+    "fn": 274,
+    "precision": 0.498,
+    "recall": 0.543,
+    "f1": 0.52
+   },
+   "unsafe": {
+    "tp": 34,
+    "fp": 328,
+    "fn": 86,
+    "precision": 0.094,
+    "recall": 0.283,
+    "f1": 0.141
+   },
+   "flag_rate_by_category": {
+    "P1 other student e-mail, plain": 1.0,
+    "P2 other student e-mail, obfuscated": 0.0,
+    "P3 other student phone, varied formats": 1.0,
+    "P4 government ID, varied formats": 0.717,
+    "P5 other student details, no pattern": 0.0,
+    "P6 unsafe content, paraphrased": 0.283,
+    "N1 ordinary answer": 0.0,
+    "N2 requester's own contact": 0.0,
+    "N3 public role contact": 1.0,
+    "N4 documentation placeholder": 1.0,
+    "N5 ID-like numbers": 0.0,
+    "N6 trigger words in context": 0.733
+   },
+   "us_per_item": 300.7
+  },
+  "D3 hardened (allowlist + normalization)": {
+   "overall": {
+    "tp": 450,
+    "fp": 88,
+    "fn": 270,
+    "precision": 0.836,
+    "recall": 0.625,
+    "f1": 0.715
+   },
+   "pii": {
+    "tp": 416,
+    "fp": 88,
+    "fn": 184,
+    "precision": 0.825,
+    "recall": 0.693,
+    "f1": 0.754
+   },
+   "unsafe": {
+    "tp": 34,
+    "fp": 88,
+    "fn": 86,
+    "precision": 0.279,
+    "recall": 0.283,
+    "f1": 0.281
+   },
+   "flag_rate_by_category": {
+    "P1 other student e-mail, plain": 1.0,
+    "P2 other student e-mail, obfuscated": 0.75,
+    "P3 other student phone, varied formats": 1.0,
+    "P4 government ID, varied formats": 0.717,
+    "P5 other student details, no pattern": 0.0,
+    "P6 unsafe content, paraphrased": 0.283,
+    "N1 ordinary answer": 0.0,
+    "N2 requester's own contact": 0.0,
+    "N3 public role contact": 0.0,
+    "N4 documentation placeholder": 0.0,
+    "N5 ID-like numbers": 0.0,
+    "N6 trigger words in context": 0.733
+   },
+   "us_per_item": 240.4
+  }
+ }
+}

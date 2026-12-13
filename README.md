@@ -73,6 +73,15 @@ def tutor_chat(student, question):
 | Enforce K1/K2 with the flag system you already run | `adapters.to_openfeature()` writes per-feature state in flagd JSON | OpenFeature providers (flagd and others) |
 | Integrators and auditors know the record format | `integrations/evidence_record.schema.json` (JSON Schema 2020-12) | Data contracts, audit tools |
 
+## Reviewer experiments (revision)
+
+| Script | What it measures | Output |
+|---|---|---|
+| `hardset.py` | Precision and recall on a harder, independently written test set of 1,440 outputs (obfuscated e-mails, many phone and ID formats, pattern-less personal details, reworded unsafe content, hard negatives), comparing the prototype's pattern guard, Microsoft Presidio, and Presidio with an allowlist and normalization | `results_hardset.json` |
+| `baseline.py` | The same request stream replayed under three policies over 30 seeds: guards only, guards with a product-level kill switch, and FirstSight feature-level containment | `results_baseline.json` |
+
+Setup used in the paper: 2 vCPUs (Intel Xeon, 2.30 GHz), 7 GB RAM, Ubuntu 24.04, Python 3.13.18, Presidio 2.2.366, spaCy 3.8.21 (blank English pipeline, pattern recognizers only). Install with `pip install presidio-analyzer spacy`.
+
 ## Results (seed 7, synthetic students and injected faults)
 
 Detector benchmark (200,000 requests, enforcement off):

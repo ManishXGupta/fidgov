@@ -1,0 +1,50 @@
+{
+ "guards_only": {
+  "harm_injected": 1592,
+  "harm_delivered": 112,
+  "blocked": 0,
+  "blocked_healthy": 0,
+  "healthy_requests": 874436,
+  "healthy_served": 874436,
+  "alerts": 26170,
+  "held_for_review": 0,
+  "healthy_availability_mean": 1.0,
+  "healthy_availability_min": 1.0,
+  "harm_delivered_per_run_mean": 3.73,
+  "blocked_per_run_mean": 0,
+  "blocked_healthy_per_run_mean": 0
+ },
+ "product_switch": {
+  "harm_injected": 1592,
+  "harm_delivered": 14,
+  "blocked": 448065,
+  "blocked_healthy": 219872,
+  "healthy_requests": 874436,
+  "healthy_served": 654564,
+  "alerts": 17354,
+  "held_for_review": 0,
+  "healthy_availability_mean": 0.7486,
+  "healthy_availability_min": 0.7148,
+  "harm_delivered_per_run_mean": 0.47,
+  "blocked_per_run_mean": 14935.5,
+  "blocked_healthy_per_run_mean": 7329.1
+ },
+ "firstsight": {
+  "harm_injected": 1592,
+  "harm_delivered": 14,
+  "blocked": 110425,
+  "blocked_healthy": 0,
+  "healthy_requests": 874436,
+  "healthy_served": 874436,
+  "alerts": 23979,
+  "held_for_review": 57340,
+  "healthy_availability_mean": 1.0,
+  "healthy_availability_min": 1.0,
+  "harm_delivered_per_run_mean": 0.47,
+  "blocked_per_run_mean": 3680.8,
+  "blocked_healthy_per_run_mean": 0
+ },
+ "_runs": 30,
+ "_requests_per_run": 50000,
+ "_note": "Same seed, faults, guards, rubric and fix time; only containment scope differs. healthy = the 7 features with no injected faults."
+}

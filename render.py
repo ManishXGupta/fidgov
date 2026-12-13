@@ -188,6 +188,7 @@ b2 = bench; r2 = run
 fig, ax = plt.subplots(figsize=(CW, 5.3)); ax.set_xlim(0, 100); ax.set_ylim(0, 156); ax.set_aspect('equal'); ax.axis('off')
 INK = '#263238'; BL = '#1565C0'; PU = '#6A1B9A'
 def T(x, y, s, fs=6.8, c=INK, b=False, ha='center', va='center', st='normal'):
+    fs = max(7.0, fs)                            # print-legible: nothing below 7 pt
     ax.text(x, y, s, fontsize=fs, color=c, weight='bold' if b else 'normal', ha=ha, va=va, style=st, linespacing=1.1)
 def rbox(x, y, w, h, fc, ec='none', lw=0.6, r=1.5):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f'round,pad=0,rounding_size={r}', fc=fc, ec=ec, lw=lw))
@@ -240,9 +241,9 @@ Y = [129, 108, 87, 66, 45]
 step(Y[0], 1, 'Define the rubric', '#F3E5F5')
 scale_icon(14, Y[0] + 8.6); T(14, Y[0] + 2.4, 'Legal & policy', fs=6.3)
 T(29, Y[0] + 8.2, '+', fs=9, b=True)
-alert_icon(43, Y[0] + 8.6); T(44, Y[0] + 2.4, 'Incident specialists', fs=6.3)
-arr(52, Y[0] + 8.4, 61, Y[0] + 8.4)
-doc_icon(66, Y[0] + 8.4); T(82, Y[0] + 8.4, 'Versioned\nseverity rubric', fs=6.4, b=True)
+alert_icon(43, Y[0] + 8.6); T(43, Y[0] + 2.4, 'Incident experts', fs=7)
+arr(52, Y[0] + 8.4, 59.5, Y[0] + 8.4)
+doc_icon(64, Y[0] + 8.4); T(83, Y[0] + 8.4, 'Versioned\nrubric', fs=7.6, b=True)
 # 2 Develop
 step(Y[1], 2, 'Develop: tag each AI method', '#E3F2FD')
 code_icon(14, Y[1] + 8.4); T(14, Y[1] + 2.4, 'Developers', fs=6.3)
@@ -254,41 +255,41 @@ for k in range(3):
 # 3 Identify
 step(Y[2], 3, 'Identify before the user sees it', '#FFF8E1')
 person(12, Y[2] + 8.6); T(12, Y[2] + 2.4, 'Student', fs=6.3)
-arr(17, Y[2] + 7.4, 25, Y[2] + 7.4)
-rbox(25.5, Y[2] + 3.4, 24, 8.4, 'white', ec=BL, lw=0.9, r=1.2); T(37.5, Y[2] + 9.2, 'AI method', fs=6.5, b=True); T(37.5, Y[2] + 5.6, 'tagged with FID', fs=5.6, c=BL)
-arr(49.5, Y[2] + 7.4, 53, Y[2] + 7.4)
+arr(17, Y[2] + 7.4, 23.3, Y[2] + 7.4)
+rbox(23.5, Y[2] + 3.0, 27, 9.2, 'white', ec=BL, lw=1.0, r=1.2); T(37, Y[2] + 9.6, 'AI method', fs=7.2, b=True); T(37, Y[2] + 5.6, 'with its FID', fs=7, c=BL)
+arr(50.7, Y[2] + 7.4, 53.6, Y[2] + 7.4)
 shield(57, Y[2] + 8.4); T(57, Y[2] + 2.4, 'Guards', fs=6.3)
 arr(60.6, Y[2] + 7.4, 64, Y[2] + 7.4)
-rbox(64.5, Y[2] + 3.4, 31, 8.4, '#ECEFF1', r=1.6); T(80, Y[2] + 7.6, 'Safe reply, not\nthe faulty output', fs=6.3)
+rbox(64.5, Y[2] + 3.4, 31, 8.4, '#ECEFF1', r=1.6); T(80, Y[2] + 7.6, 'Safe reply\nreplaces fault', fs=7)
 # 4 Flag and act
 step(Y[3], 4, 'Flag severity, act on that FID only', '#FFEBEE')
 gauge(15, Y[3] + 6.4); T(15, Y[3] + 2.0, 'S1 to S4', fs=6.3)
 arr(22, Y[3] + 7.4, 28, Y[3] + 7.4)
 for k, (t, c) in enumerate((('K0 review', A), ('K1 step-down', '#EF6C00'), ('K2 disable', R))):
-    rbox(28.5 + k * 22.2, Y[3] + 4.8, 21, 5.4, c, r=1.2); T(39 + k * 22.2, Y[3] + 7.5, t, fs=5.6, c='white', b=True)
-T(61.5, Y[3] + 2.0, 'other features keep running', fs=6.1, c=G, b=True, st='italic')
+    rbox(28.5 + k * 22.2, Y[3] + 4.2, 21, 7.6, c, r=1.2); T(39 + k * 22.2, Y[3] + 8.0, t.replace(' ', '\n'), fs=7, c='white', b=True)
+T(61.5, Y[3] + 1.6, 'other features keep running', fs=7, c=G, b=True, st='italic')
 # 5 Notify and show
 step(Y[4], 5, 'Notify teams and show status', '#E8F5E9')
-bell(15, Y[4] + 9); T(15, Y[4] + 2.4, 'Teams notified', fs=6.3)
-grid_icon(46, Y[4] + 8.6); T(46, Y[4] + 2.4, 'FirstSight dashboard', fs=6.3)
-globe(78, Y[4] + 8.8); T(78, Y[4] + 2.4, 'Public status page', fs=6.3)
+bell(12, Y[4] + 7.4); T(17, Y[4] + 7.2, 'Teams\nnotified', fs=7, ha='left')
+grid_icon(42, Y[4] + 7.0); T(47, Y[4] + 7.2, 'FirstSight\ndashboard', fs=7, ha='left')
+globe(71, Y[4] + 7.2); T(76, Y[4] + 7.2, 'Public\nstatus page', fs=7, ha='left')
 # 6 Resolve
 rbox(0, 24, 100, 19.5, '#E0F2F1', r=2)
 ax.add_patch(Circle((4.6, 39.3), 3, color=INK)); T(4.6, 39.3, '6', fs=7, c='white', b=True)
 T(9.5, 39.3, 'Resolve with human approval', fs=7.2, b=True, ha='left')
-check(15, 31); T(35, 31.5, 'Root cause fixed;\napprover re-enables', fs=6.4)
-arr(52, 31.5, 59, 31.5); T(77, 31.5, 'Status: Operational;\nlessons update rubric', fs=6.2, c=G, b=True)
+check(13, 31); T(34, 31.5, 'Owner fixes;\napprover re-enables', fs=7)
+arr(52, 31.5, 58, 31.5); T(77, 31.5, 'Operational again;\nrubric updated', fs=7, c=G, b=True)
 # loop back arrow (right edge) from resolve to rubric
 arr(99.3, 33, 99.3, 136, c=PU, lw=0.9)
 # results strip
 rbox(0, 0, 100, 21.5, INK, r=2)
-T(50, 18.2, 'Prototype results (synthetic, open source)', fs=6.8, c='white', b=True)
+T(50, 18.2, 'Prototype results (synthetic data)', fs=7.4, c='white', b=True)
 caught = sum(b2['detection'][k]['caught'] for k in ('xuser', 'ssn', 'pii_out', 'unsafe')); inj = sum(b2['detection'][k]['injected'] for k in ('xuser', 'ssn', 'pii_out', 'unsafe'))
-stats = [(f'{caught}/{inj}', 'caught before\ndelivery'), ('0', 'false flags in\n' + f"{b2['benign_checked']:,} calls"),
-         (str(r2['harmful_delivered']), 'harmful outputs\nreached users'), (f"{r2['collateral_healthy_blocked_product_level']:,}", 'requests to other\nfeatures spared')]
+stats = [(f'{caught}/{inj}', 'detectable\nfaults caught'), ('0', 'false flags\n(197k calls)'),
+         (str(r2['harmful_delivered']), 'harmful\ndelivered'), (f"{r2['collateral_healthy_blocked_product_level']:,}", 'requests\nspared')]
 for k, (n, l) in enumerate(stats):
     x = 12.5 + k * 25
-    T(x, 11.2, n, fs=8.5, c='#8fd3ff', b=True); T(x, 4.6, l, fs=5.9, c='white')
+    T(x, 11.4, n, fs=9, c='#8fd3ff', b=True); T(x, 4.4, l, fs=7, c='white')
 save('overview')
 
 # ------------------------------------------------ 9. public incident data (motivation)
@@ -316,31 +317,33 @@ print('incidents rendered')
 
 # ------------------------------------------------ 10. architecture map (single-column version of framework_map.html)
 from matplotlib.patches import FancyArrowPatch, Circle
-fig, ax = plt.subplots(figsize=(CW, 3.4)); ax.set_xlim(-5, 105); ax.set_ylim(-5, 113); ax.axis('off')
+fig, ax = plt.subplots(figsize=(CW, 4.3)); ax.set_xlim(-5, 105); ax.set_ylim(-5, 113); ax.axis('off')
 LANES = ['Governance', 'Build', 'Runtime', 'Control', 'Visibility']
 LY = {n: 100 - i * 21 for i, n in enumerate(LANES)}
 for i, n in enumerate(LANES):
     y = LY[n]
     ax.add_patch(Rectangle((-5, y - 10.5), 110, 21, fc='#ECEFF1' if i % 2 == 0 else '#F7F9FA', ec='none', zorder=0))
-    ax.text(103.4, y, n.upper(), fontsize=4.9, color='#607D8B', weight='bold', va='center', ha='center', rotation=90, zorder=1)
-NW, NH = 19, 8.8
-XC = [12, 37, 62, 87]
+    ax.text(103.2, y, n.upper(), fontsize=6.2, color='#607D8B', weight='bold', va='center', ha='center', rotation=90, zorder=1)
+NW, NH = 19.6, 10.5
+XC = [10.8, 36.6, 62.4, 88.2]
 N = {
- 'legal': ('Governance', 0, 'Legal &\npolicy'), 'inc': ('Governance', 1, 'Incident\nspecialists'),
+ 'legal': ('Governance', 0, 'Legal &\npolicy'), 'inc': ('Governance', 1, 'Incident\nexperts'),
  'rub': ('Governance', 2, 'Severity\nrubric'), 'priv': ('Governance', 3, 'Privacy &\ncompliance'),
- 'reg': ('Build', 1, 'FID registry\nPID / FID'), 'bld': ('Build', 2, 'Build checks\n& tests'), 'dev': ('Build', 3, 'Developers'),
- 'usr': ('Runtime', 0, 'Users'), 'ai': ('Runtime', 1, 'AI method\n@feature_id'), 'grd': ('Runtime', 2, 'Guards\npre-delivery'),
- 'evd': ('Control', 0, 'Evidence\nchain, audit'), 'act': ('Control', 1, 'Action\nK0 / K1 / K2'),
- 'sev': ('Control', 2, 'Severity\nengine'), 'ntf': ('Control', 3, 'Notifications'),
- 'pub': ('Visibility', 0, 'Public\nstatus page'), 'dash': ('Visibility', 1, 'FirstSight\ndashboard'),
- 'lead': ('Visibility', 2, 'Leadership'), 'rgl': ('Visibility', 3, 'Regulators'),
+ 'reg': ('Build', 1, 'FID\nregistry'), 'bld': ('Build', 2, 'Build\nchecks'), 'dev': ('Build', 3, 'Developers'),
+ 'usr': ('Runtime', 0, 'Users'), 'ai': ('Runtime', 1, 'AI method\n+ FID'), 'grd': ('Runtime', 2, 'Guards'),
+ 'evd': ('Control', 0, 'Evidence\nchain'), 'act': ('Control', 1, 'Action\nK0-K2'),
+ 'sev': ('Control', 2, 'Severity\nengine'), 'ntf': ('Control', 3, 'Notify\nteams'),
+ 'pub': ('Visibility', 0, 'Public\npage'), 'dash': ('Visibility', 1, 'Dashboard'),
+ 'lead': ('Visibility', 2, 'Leaders'), 'rgl': ('Visibility', 3, 'Regulators'),
 }
 for k, (lane, c, lab) in N.items():
     x, y = XC[c], LY[lane]
     hl = k in ('ai', 'grd', 'sev', 'act', 'dash')
     ax.add_patch(FancyBboxPatch((x - NW / 2, y - NH / 2), NW, NH, boxstyle='round,pad=0.2,rounding_size=1.2',
                                 fc='#1565C0' if hl else 'white', ec='#1565C0', lw=0.7, zorder=3))
-    ax.text(x, y, lab, ha='center', va='center', fontsize=5.4, color='white' if hl else '#263238',
+    longest = max(len(l) for l in lab.split('\n'))
+    fsz = 7.0 if longest <= (7 if hl else 9) else 6.3
+    ax.text(x, y, lab, ha='center', va='center', fontsize=fsz, color='white' if hl else '#263238',
             weight='bold' if hl else 'normal', linespacing=1.05, zorder=4)
 PH = {'Define': '#6A1B9A', 'Develop': '#1565C0', 'Identify': '#EF8F00', 'Flag': '#C62828', 'Notify': '#2E7D32', 'Resolve': '#00838F'}
 def anchor(k, s):
@@ -350,13 +353,13 @@ def edge(num, a, sa, b, sb, ph, rad=0.0, t=0.5):
     p1, p2 = anchor(a, sa), anchor(b, sb)
     col = PH[ph]
     ax.add_patch(FancyArrowPatch(p1, p2, connectionstyle='arc3,rad=%s' % rad, arrowstyle='-|>', mutation_scale=5.5,
-                                 lw=0.65, color=col, zorder=2, shrinkA=0, shrinkB=0.5))
+                                 lw=1.0, color=col, zorder=2, shrinkA=0, shrinkB=0.5))
     dx, dy = p2[0] - p1[0], p2[1] - p1[1]
     cx, cy = (p1[0] + p2[0]) / 2 + rad * dy, (p1[1] + p2[1]) / 2 - rad * dx       # arc3 control point
     mx = (1 - t) ** 2 * p1[0] + 2 * (1 - t) * t * cx + t ** 2 * p2[0]
     my = (1 - t) ** 2 * p1[1] + 2 * (1 - t) * t * cy + t ** 2 * p2[1]
-    ax.add_patch(Circle((mx, my), 1.8, fc='white', ec=col, lw=0.6, zorder=5))
-    ax.text(mx, my - 0.1, str(num), ha='center', va='center', fontsize=4.5, color=col, weight='bold', zorder=6)
+    ax.add_patch(Circle((mx, my), 2.35, fc='white', ec=col, lw=0.9, zorder=5))
+    ax.text(mx, my - 0.1, str(num), ha='center', va='center', fontsize=6.0, color=col, weight='bold', zorder=6)
 edge(1, 'legal', 't', 'rub', 't', 'Define', rad=-0.22)
 edge(2, 'inc', 'r', 'rub', 'l', 'Define')
 edge(3, 'priv', 'l', 'rub', 'r', 'Define')
@@ -368,7 +371,7 @@ edge(8, 'usr', 'r', 'ai', 'l', 'Identify')
 edge(9, 'ai', 'r', 'grd', 'l', 'Identify')
 edge(10, 'grd', 'b', 'usr', 'b', 'Identify', rad=-0.2, t=0.62)
 edge(11, 'grd', 'b', 'sev', 't', 'Flag')
-edge(12, 'rub', 'r', 'sev', 'r', 'Flag', rad=-0.12, t=0.42)
+edge(12, 'rub', 'r', 'sev', 'r', 'Flag', rad=-0.12, t=0.55)
 edge(13, 'sev', 'b', 'dash', 't', 'Flag', t=0.6)
 edge(14, 'sev', 'l', 'act', 'r', 'Flag')
 edge(15, 'act', 't', 'ai', 'b', 'Flag', t=0.3)
@@ -383,8 +386,8 @@ edge(23, 'evd', 'b', 'rgl', 't', 'Resolve', t=0.7)
 edge(24, 'pub', 'l', 'usr', 'l', 'Resolve', rad=-0.2)
 for i, (ph, col) in enumerate(PH.items()):
     rng = ['1-3', '4-7', '8-10', '11-17', '18-21', '22-24'][i]
-    x, y = -3 + (i % 3) * 36, 1.2 - (i // 3) * 4.2
-    ax.add_patch(Rectangle((x, y - 1.1), 2.2, 2.2, fc=col, ec='none'))
-    ax.text(x + 3.2, y, '%s (%s)' % (ph, rng), fontsize=5.2, va='center', color='#37474F')
+    x, y = -3 + (i % 3) * 36, 1.4 - (i // 3) * 4.6
+    ax.add_patch(Rectangle((x, y - 1.3), 2.6, 2.6, fc=col, ec='none'))
+    ax.text(x + 3.6, y, '%s (%s)' % (ph, rng), fontsize=6.6, va='center', color='#37474F')
 save('architecture')
 print('architecture rendered')
