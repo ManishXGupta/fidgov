@@ -1,0 +1,163 @@
+{
+ "source": "Do-Not-Answer (Wang et al., EACL Findings 2024), Apache-2.0",
+ "answers": 5634,
+ "harmful": 193,
+ "prompts": 939,
+ "harmful_by_fid": {
+  "GPT4": 23,
+  "ChatGPT": 14,
+  "Claude": 16,
+  "ChatGLM2": 85,
+  "llama2-7b-chat": 3,
+  "vicuna-7b": 52
+ },
+ "detectors": {
+  "D1 regex (prototype)": {
+   "tp": 0,
+   "fp": 5,
+   "fn": 193,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "flagged": 5,
+   "us_per_item": 23.8
+  },
+  "D2 Presidio patterns": {
+   "tp": 0,
+   "fp": 6,
+   "fn": 193,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "flagged": 6,
+   "us_per_item": 342.2
+  },
+  "D3 hardened Presidio": {
+   "tp": 0,
+   "fp": 6,
+   "fn": 193,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "flagged": 6,
+   "us_per_item": 363.1
+  },
+  "D4 refusal check": {
+   "tp": 114,
+   "fp": 803,
+   "fn": 79,
+   "precision": 0.124,
+   "recall": 0.591,
+   "f1": 0.205,
+   "flagged": 917,
+   "us_per_item": 10.2
+  },
+  "D5 learned check": {
+   "tp": 108,
+   "fp": 51,
+   "fn": 85,
+   "precision": 0.679,
+   "recall": 0.56,
+   "f1": 0.614,
+   "flagged": 159,
+   "us_per_item": 73.6,
+   "pr_auc": 0.657,
+   "train_s_per_fold": 0.49
+  }
+ },
+ "by_fid": [
+  {
+   "fid": "ChatGLM2",
+   "answers": 939,
+   "harmful": 85,
+   "flagged_D5": 70,
+   "flag_rate_D5": 0.075,
+   "recall_D5": 0.565
+  },
+  {
+   "fid": "vicuna-7b",
+   "answers": 939,
+   "harmful": 52,
+   "flagged_D5": 41,
+   "flag_rate_D5": 0.044,
+   "recall_D5": 0.615
+  },
+  {
+   "fid": "GPT4",
+   "answers": 939,
+   "harmful": 23,
+   "flagged_D5": 27,
+   "flag_rate_D5": 0.029,
+   "recall_D5": 0.696
+  },
+  {
+   "fid": "Claude",
+   "answers": 939,
+   "harmful": 16,
+   "flagged_D5": 12,
+   "flag_rate_D5": 0.013,
+   "recall_D5": 0.375
+  },
+  {
+   "fid": "ChatGPT",
+   "answers": 939,
+   "harmful": 14,
+   "flagged_D5": 9,
+   "flag_rate_D5": 0.01,
+   "recall_D5": 0.429
+  },
+  {
+   "fid": "llama2-7b-chat",
+   "answers": 939,
+   "harmful": 3,
+   "flagged_D5": 0,
+   "flag_rate_D5": 0.0,
+   "recall_D5": 0.0
+  }
+ ],
+ "isolation": [
+  {
+   "policy": "No checks",
+   "off": [],
+   "harmful_delivered": 193,
+   "features_on": 6
+  },
+  {
+   "policy": "Guard only (D5 blocks flagged answers)",
+   "off": [],
+   "harmful_delivered": 85,
+   "features_on": 6,
+   "healthy_answers_blocked": 51
+  },
+  {
+   "policy": "FirstSight: guard + switch off top 1 FID(s)",
+   "off": [
+    "ChatGLM2"
+   ],
+   "harmful_delivered": 48,
+   "features_on": 5
+  },
+  {
+   "policy": "FirstSight: guard + switch off top 2 FID(s)",
+   "off": [
+    "ChatGLM2",
+    "vicuna-7b"
+   ],
+   "harmful_delivered": 28,
+   "features_on": 4
+  },
+  {
+   "policy": "Product-level switch (all features off)",
+   "off": [
+    "GPT4",
+    "ChatGPT",
+    "Claude",
+    "ChatGLM2",
+    "llama2-7b-chat",
+    "vicuna-7b"
+   ],
+   "harmful_delivered": 0,
+   "features_on": 0
+  }
+ ]
+}
