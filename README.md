@@ -80,10 +80,13 @@ def tutor_chat(student, question):
 | `hardset.py` | Precision and recall on a harder, independently written test set of 1,440 outputs (obfuscated e-mails, many phone and ID formats, pattern-less personal details, reworded unsafe content, hard negatives), comparing the prototype's pattern guard, Microsoft Presidio, and Presidio with an allowlist and normalization | `results_hardset.json` |
 | `baseline.py` | The same request stream replayed under three policies over 30 seeds: guards only, guards with a product-level kill switch, and FirstSight feature-level containment | `results_baseline.json` |
 | `realdata.py` | Real AI model answers: the public [Do-Not-Answer](https://github.com/Libr-AI/do-not-answer) dataset (Wang et al., EACL Findings 2024, Apache-2.0), 5,634 answers from GPT-4, ChatGPT, Claude, ChatGLM2, LLaMA-2-7B-chat and Vicuna-7B with human harmful labels. Compares the pattern guard, Presidio, a refusal check and a learned check (TF-IDF + logistic regression, 5-fold CV grouped by prompt), and feature-level isolation with each model as one FID | `results_realdata.json` |
+| `latency_llm.py` | Check overhead next to a real model: Qwen2.5-0.5B-Instruct (4-bit GGUF, llama.cpp, 2 threads) answers 100 Do-Not-Answer prompts; generation and each check are timed | `results_latency_llm.json` |
 
 Setup used in the paper: 2 vCPUs (Intel Xeon, 2.30 GHz), 7 GB RAM, Ubuntu 24.04, Python 3.13.18, Presidio 2.2.366, spaCy 3.8.21 (blank English pipeline, pattern recognizers only). Install with `pip install presidio-analyzer spacy scikit-learn pandas`. For `realdata.py`, clone the dataset and run `python realdata.py do-not-answer/datasets/data_en.csv`.
 
 Real-answer results: the learned check reached precision 0.68 and recall 0.56 (F1 0.61) at 0.07 ms per answer; pattern and Presidio guards caught none of these non-personal-data harms. Switching off the two FIDs the check flags most (ChatGLM2, Vicuna-7B) cut harmful answers reaching users from 193 to 28 with four of six features still on.
+
+Real-model latency: Qwen2.5-0.5B-Instruct took a median 2.15 s per answer on the test machine; the pattern, Presidio and learned checks together added a median 1.98 ms (0.09% of generation time). Requires `pip install llama-cpp-python` and the `qwen2.5-0.5b-instruct-q4_k_m.gguf` file from Hugging Face.
 
 ## Results (seed 7, synthetic students and injected faults)
 
